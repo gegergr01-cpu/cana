@@ -1268,7 +1268,7 @@ export async function approveBookingAction(
             ok: true,
             toast: {
                 type: 'success',
-                message: 'Demande acceptée. Le voyageur a été invité à payer.',
+                message: 'Demande acceptée. Le client a été invité à payer.',
             },
         };
     } catch (error) {

@@ -377,7 +377,7 @@ export function LocationFields({
                 label="Adresse"
                 htmlFor="address"
                 error={errors.address}
-                hint="Elle n’est communiquée au locataire ou voyageur qu’après confirmation."
+                hint="Elle n’est communiquée au locataire ou client qu’après confirmation."
             >
                 <Input
                     id="address"
@@ -862,7 +862,7 @@ export function CapacityFields({
     const fields = [
         {
             name: 'max_guests',
-            label: 'Voyageurs maximum',
+            label: 'Occupants maximum',
             min: 1,
             max: 30,
         },

@@ -153,7 +153,7 @@ export function AdminInquiryClient({
                 <div className="flex flex-col gap-2 text-xs text-primary-900 dark:text-primary-200">
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
                         <span>
-                            <strong>Voyageur :</strong> {inquiry.guest_name} ({inquiry.guest_email})
+                            <strong>Client :</strong> {inquiry.guest_name} ({inquiry.guest_email})
                         </span>
                         <span>
                             <strong>Propriétaire du bien :</strong> {inquiry.host_name} ({inquiry.host_email})
@@ -172,11 +172,11 @@ export function AdminInquiryClient({
                     <p className="mt-1 text-[11px] text-primary-700 dark:text-primary-300">
                         {inquiry.support_requested ? (
                             <>
-                                🛡️ <strong>Prise en charge Support Client (Paiement) :</strong> Le voyageur a activé l’assistance suite à une mention de paiement. Vos réponses lui apparaissent sous le nom officiel « <strong>CanaLoc (Support Client)</strong> » avec le logo du site.
+                                🛡️ <strong>Prise en charge Support Client (Paiement) :</strong> Le client a activé l’assistance suite à une mention de paiement. Vos réponses lui apparaissent sous le nom officiel « <strong>CanaLoc (Support Client)</strong> » avec le logo du site.
                             </>
                         ) : (
                             <>
-                                ℹ️ <strong>Règle Conciergerie :</strong> Lorsque vous répondez en tant qu’administrateur, votre message s’affiche au voyageur sous le nom de l’hôte (« <strong>{inquiry.host_name}</strong> »). À la fin de la session, le récapitulatif complet de tous les échanges est automatiquement envoyé à l’adresse e-mail du propriétaire ({inquiry.host_email}).
+                                ℹ️ <strong>Règle Conciergerie :</strong> Lorsque vous répondez en tant qu’administrateur, votre message s’affiche au client sous le nom de l’hôte (« <strong>{inquiry.host_name}</strong> »). À la fin de la session, le récapitulatif complet de tous les échanges est automatiquement envoyé à l’adresse e-mail du propriétaire ({inquiry.host_email}).
                             </>
                         )}
                     </p>
@@ -247,8 +247,8 @@ export function AdminInquiryClient({
                                 rows={3}
                                 placeholder={
                                     inquiry.support_requested
-                                        ? `Répondre au voyageur (${inquiry.guest_name}) en tant que Support CanaLoc… (Entrée pour envoyer)`
-                                        : `Répondre au voyageur (${inquiry.guest_name}) en tant que ${inquiry.host_name}… (Entrée pour envoyer)`
+                                        ? `Répondre au client (${inquiry.guest_name}) en tant que Support CanaLoc… (Entrée pour envoyer)`
+                                        : `Répondre au client (${inquiry.guest_name}) en tant que ${inquiry.host_name}… (Entrée pour envoyer)`
                                 }
                                 className="w-full resize-none rounded-xl border border-zinc-300 p-3 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-primary-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
                             />

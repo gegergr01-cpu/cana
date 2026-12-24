@@ -942,7 +942,7 @@ export function AdminOwnersClient({
                             id="create-owner-bio"
                             name="bio"
                             rows={3}
-                            placeholder="Présentation des services, engagements de confort et disponibilité pour les voyageurs..."
+                            placeholder="Présentation des services, engagements de confort et disponibilité pour les clients..."
                         />
                     </Field>
 
@@ -1306,7 +1306,7 @@ export function AdminOwnersClient({
                         {/* ÉTAPE 2 : Activité, Réactivité & Présentation */}
                         <div className={cn('flex flex-col gap-5', editStep !== 2 && 'hidden')}>
                             <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                                Renseignez les informations publiques affichées sur les annonces pour les voyageurs (titre/profession, langues parlées, réactivité et biographie).
+                                Renseignez les informations publiques affichées sur les annonces pour les clients (titre/profession, langues parlées, réactivité et biographie).
                             </p>
 
                             {/* Activité & Métriques de réactivité */}
@@ -1379,7 +1379,7 @@ export function AdminOwnersClient({
                                     name="bio"
                                     rows={4}
                                     defaultValue={editingOwner.bio ?? ''}
-                                    placeholder="Présentation des services, engagements de confort et disponibilité pour les voyageurs..."
+                                    placeholder="Présentation des services, engagements de confort et disponibilité pour les clients..."
                                 />
                             </Field>
 

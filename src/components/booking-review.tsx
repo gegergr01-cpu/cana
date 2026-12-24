@@ -112,7 +112,7 @@ export function BookingReview({ booking }: { booking: Booking }) {
 
     return (
         <section className="flex flex-col gap-4">
-            <h2 className="text-lg font-semibold">Avis du voyageur</h2>
+            <h2 className="text-lg font-semibold">Avis du client</h2>
             <ReviewCard review={review} hostName={booking.host.name} />
             {booking.can.reply_review && (
                 <form

@@ -4,7 +4,7 @@ export const USER_ROLES = ['client', 'host', 'admin'] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
 export const USER_ROLE_LABELS: Record<UserRole, string> = {
-    client: 'Voyageur',
+    client: 'Client',
     host: 'Hôte',
     admin: 'Administrateur',
 };

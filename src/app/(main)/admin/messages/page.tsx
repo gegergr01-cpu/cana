@@ -359,7 +359,7 @@ export default async function AdminMessagesPage({
                                                 )}
                                             </div>
                                             <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                                                Voyageur :{' '}
+                                                Client :{' '}
                                                 <strong className="text-zinc-700 dark:text-zinc-300">
                                                     {inq.guest.name}
                                                 </strong>{' '}

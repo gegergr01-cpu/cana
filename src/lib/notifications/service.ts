@@ -127,7 +127,7 @@ export async function notifyBookingRequested(bookingId: number): Promise<void> {
             subject: `Nouvelle demande de réservation · ${booking.property.title}`,
             greeting: 'Bonjour,',
             lines: [
-                `${booking.guest.name} souhaite réserver « ${booking.property.title} » ${stay} pour ${booking.guests} voyageur(s).`,
+                `${booking.guest.name} souhaite réserver « ${booking.property.title} » ${stay} pour ${booking.guests} client(s).`,
                 `Acceptez ou refusez la demande avant le ${expiresLabel}, faute de quoi elle expirera.`,
             ],
             actionLabel: 'Répondre à la demande',
@@ -155,7 +155,7 @@ export async function notifyBookingRequested(bookingId: number): Promise<void> {
                     subject: `Conciergerie · Nouvelle demande de réservation · ${booking.property.title}`,
                     greeting: 'Bonjour l’équipe Conciergerie,',
                     lines: [
-                        `Une nouvelle demande de réservation a été soumise par ${booking.guest.name} pour le logement en gestion « ${booking.property.title} » ${stay} (${booking.guests} voyageur(s)).`,
+                        `Une nouvelle demande de réservation a été soumise par ${booking.guest.name} pour le logement en gestion « ${booking.property.title} » ${stay} (${booking.guests} client(s)).`,
                         `Cette demande expirera le ${expiresLabel} si elle n’est pas traitée.`,
                     ],
                     actionLabel: 'Gérer la demande (Admin)',
@@ -250,7 +250,7 @@ export async function notifyBookingConfirmed(bookingId: number): Promise<void> {
                 subject: `Réservation confirmée · ${booking.reference}`,
                 greeting: 'Bonjour,',
                 lines: [
-                    `${booking.guest.name} a réglé son séjour à « ${booking.property.title} » ${stay} (${booking.guests} voyageur(s)).`,
+                    `${booking.guest.name} a réglé son séjour à « ${booking.property.title} » ${stay} (${booking.guests} client(s)).`,
                     'Les dates sont désormais réservées dans votre calendrier.',
                 ],
                 actionLabel: 'Voir la réservation',
@@ -360,7 +360,7 @@ export async function notifyBookingCancelled(
     const stay = stayRangeText(booking.checkIn, booking.checkOut);
     const who =
         cancelledByRole === 'guest'
-            ? 'le voyageur'
+            ? 'le client'
             : cancelledByRole === 'host'
               ? 'l’hôte'
               : 'l’équipe CanaLoc';
@@ -639,7 +639,7 @@ export async function notifyReviewRequested(bookingId: number): Promise<void> {
             greeting: `Bonjour ${booking.guest.name},`,
             lines: [
                 `Nous espérons que votre séjour à « ${booking.property.title} » s’est bien passé.`,
-                `Votre avis aide les autres voyageurs à choisir, et votre hôte à progresser. Vous avez jusqu’au ${deadlineText} pour le donner.`,
+                `Votre avis aide les autres clients à choisir, et votre hôte à progresser. Vous avez jusqu’au ${deadlineText} pour le donner.`,
             ],
             actionLabel: 'Donner mon avis',
             actionUrl: bookingUrl,
@@ -907,7 +907,7 @@ export async function notifyTransferProofSubmitted(bookingId: number): Promise<v
                 actionUrl: hostBookingUrl,
             },
         }),
-        // 2. Accusé de réception au voyageur
+        // 2. Accusé de réception au client
         dispatchUserNotification({
             userId: booking.guest.id,
             email: booking.guest.email,
@@ -1032,7 +1032,7 @@ export async function notifyInquiryMessage(messageId: number): Promise<void> {
         );
     }
 
-    // Éviter le flood pour l'hôte / voyageur : ne pas renvoyer d'e-mail si un message du même expéditeur a été envoyé il y a moins de 10 min et n'est pas encore lu
+    // Éviter le flood pour l'hôte / client : ne pas renvoyer d'e-mail si un message du même expéditeur a été envoyé il y a moins de 10 min et n'est pas encore lu
     const tenMinutesAgo = new Date(Date.now() - 10 * 60 * 1000);
     const recentUnreadSibling = await prisma.propertyInquiryMessage.findFirst({
         where: {

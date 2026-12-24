@@ -197,9 +197,9 @@ export function BookingCreateClient({
                     onSubmit={(event) => void submit(event)}
                     className="flex flex-col gap-6"
                 >
-                    {/* Sélecteur de voyageurs / occupants */}
+                    {/* Sélecteur de clients / occupants */}
                     <Field
-                        label={isLongTerm ? 'Occupants' : 'Voyageurs'}
+                        label={isLongTerm ? 'Occupants' : 'Clients'}
                         htmlFor="guests"
                         error={errors.guests}
                         className="max-w-xs"
@@ -218,7 +218,7 @@ export function BookingCreateClient({
                                     <option key={count + 1} value={count + 1}>
                                         {plural(
                                             count + 1,
-                                            isLongTerm ? 'occupant' : 'voyageur',
+                                            isLongTerm ? 'occupant' : 'client',
                                         )}
                                     </option>
                                 ),
@@ -302,7 +302,7 @@ export function BookingCreateClient({
                                 label="Mot de passe du compte"
                                 htmlFor="guest_password"
                                 error={errors.guest_password}
-                                hint="8 caractères minimum. Vous permettra de vous reconnecter à votre espace voyageur."
+                                hint="8 caractères minimum. Vous permettra de vous reconnecter à votre espace client."
                             >
                                 <Input
                                     id="guest_password"

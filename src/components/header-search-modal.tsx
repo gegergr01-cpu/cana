@@ -101,11 +101,11 @@ export function HeaderSearchModal({
                         id="search-modal-title"
                         className="text-2xl font-bold text-white sm:text-4xl"
                     >
-                        Où voulez-vous aller ?
+                        Trouvez votre prochain bien immobilier
                     </h2>
                     <p className="mt-2 text-sm text-zinc-300 sm:text-base">
-                        Trouvez l’hébergement parfait pour votre séjour en
-                        courte ou longue durée.
+                        Maisons, appartements, condos et chalets en location
+                        classique ou à la vente.
                     </p>
                 </div>
 
@@ -157,19 +157,19 @@ export function HeaderSearchModal({
                 {/* Catégories rapides */}
                 <div className="mt-8 flex justify-center gap-4 text-xs text-zinc-400">
                     <Link
-                        href="/logements?rental_duration=short_term"
-                        onClick={() => setIsOpen(false)}
-                        className="hover:text-primary-300"
-                    >
-                        Séjours courte durée →
-                    </Link>
-                    <span>·</span>
-                    <Link
                         href="/logements?rental_duration=long_term"
                         onClick={() => setIsOpen(false)}
                         className="hover:text-primary-300"
                     >
-                        Locations longue durée (au mois) →
+                        Locations classiques →
+                    </Link>
+                    <span>·</span>
+                    <Link
+                        href="/logements?rental_duration=sale"
+                        onClick={() => setIsOpen(false)}
+                        className="hover:text-primary-300"
+                    >
+                        Biens à vendre →
                     </Link>
                 </div>
             </div>
@@ -200,7 +200,7 @@ export function HeaderSearchModal({
                     </svg>
                 </span>
                 <span className="hidden font-medium sm:inline">
-                    Où allez-vous ?
+                    Rechercher un bien…
                 </span>
                 <span className="font-medium sm:hidden">Rechercher</span>
             </button>

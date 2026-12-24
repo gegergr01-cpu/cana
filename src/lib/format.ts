@@ -17,7 +17,7 @@ export function formatPrice(cents: number): string {
 }
 
 /**
- * « 1 voyageur », « 3 voyageurs » (0 et 1 au singulier, règle française).
+ * « 1 client », « 3 clients » (0 et 1 au singulier, règle française).
  */
 export function plural(count: number, singular: string, pluralForm?: string) {
     return `${count} ${count > 1 ? (pluralForm ?? `${singular}s`) : singular}`;

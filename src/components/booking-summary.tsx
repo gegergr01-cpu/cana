@@ -72,7 +72,7 @@ export function BookingSummary({
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
                     {booking.rental_duration === 'long_term'
                         ? `Entrée le ${formatDate(booking.check_in)} · ${booking.advance_rent_months} mois d'avance · ${plural(booking.guests, 'occupant')}`
-                        : `${formatDate(booking.check_in)} → ${formatDate(booking.check_out)} · ${plural(booking.nights, 'nuit')} · ${plural(booking.guests, 'voyageur')}`}
+                        : `${formatDate(booking.check_in)} → ${formatDate(booking.check_out)} · ${plural(booking.nights, 'nuit')} · ${plural(booking.guests, 'client')}`}
                 </p>
                 <p className="text-sm text-zinc-500 dark:text-zinc-400">
                     {isHost

@@ -177,7 +177,7 @@ export default async function MessagesPage() {
             {conversations.length === 0 ? (
                 <Card className="mt-8 px-6 py-12 text-center text-zinc-600 dark:text-zinc-400">
                     Aucune conversation pour l’instant. Vous pourrez écrire à
-                    votre hôte, ou à vos voyageurs, depuis la page d’une
+                    votre hôte, ou à vos clients, depuis la page d’une
                     réservation.
                 </Card>
             ) : (
@@ -214,7 +214,7 @@ export default async function MessagesPage() {
                                                 ·{' '}
                                                 {conversation.role === 'guest'
                                                     ? 'votre hôte'
-                                                    : 'voyageur'}
+                                                    : 'client'}
                                             </span>
                                         </p>
                                         {conversation.last_message_at && (

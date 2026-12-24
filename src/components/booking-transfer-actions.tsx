@@ -101,7 +101,7 @@ export function BookingTransferActions({
                         href={booking.transfer_receipt_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        title="Consulter l'ordre de virement transmis par le voyageur"
+                        title="Consulter l'ordre de virement transmis par le client"
                         className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-700 shadow-2xs transition hover:bg-blue-100 hover:text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-300"
                     >
                         <svg
@@ -150,12 +150,12 @@ export function BookingTransferActions({
                     >
                         <p className="text-sm text-zinc-600 dark:text-zinc-400">
                             Indiquez le motif du rejet pour la réservation{' '}
-                            <strong>{booking.reference}</strong>. Le voyageur sera
+                            <strong>{booking.reference}</strong>. Le client sera
                             notifié et les dates du logement seront libérées.
                         </p>
 
                         <Field
-                            label="Motif du rejet (visible par le voyageur)"
+                            label="Motif du rejet (visible par le client)"
                             htmlFor={`reject-${booking.reference}`}
                             error={errors.reason}
                         >
@@ -205,7 +205,7 @@ export function BookingTransferActions({
                         <p className="text-xs text-blue-800/80 dark:text-blue-300">
                             {booking.transfer_bank_reference
                                 ? `Référence bancaire indiquée : ${booking.transfer_bank_reference}`
-                                : 'Le voyageur a déclaré avoir effectué le virement.'}
+                                : 'Le client a déclaré avoir effectué le virement.'}
                         </p>
                     </div>
                 </div>
@@ -266,13 +266,13 @@ export function BookingTransferActions({
                 >
                     <p className="text-sm text-zinc-600 dark:text-zinc-400">
                         Indiquez le motif du rejet pour la réservation{' '}
-                        <strong>{booking.reference}</strong>. Le voyageur sera notifié
+                        <strong>{booking.reference}</strong>. Le client sera notifié
                         par message et les dates bloquées du logement seront
                         libérées.
                     </p>
 
                     <Field
-                        label="Motif du rejet (visible par le voyageur)"
+                        label="Motif du rejet (visible par le client)"
                         htmlFor={`reject-detail-${booking.reference}`}
                         error={errors.reason}
                     >

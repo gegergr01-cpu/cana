@@ -144,7 +144,7 @@ export interface FeaturedCity {
 export interface HomepageData {
     destinations: string[];
     featuredCities: FeaturedCity[];
-    shortTermProperties: PropertyCard[];
+    saleProperties: PropertyCard[];
     longTermProperties: PropertyCard[];
     chalets: PropertyCard[];
     latestProperties: PropertyCard[];
@@ -157,7 +157,7 @@ const publishedWhere = {
 
 export const getCachedHomepageData = unstable_cache(
     async (): Promise<HomepageData> => {
-        const [activeCities, shortTermRows, longTermRows, chaletRows, latestRows] =
+        const [activeCities, saleRows, longTermRows, chaletRows, latestRows] =
             await Promise.all([
                 prisma.city.findMany({
                     where: { isActive: true },
@@ -177,7 +177,7 @@ export const getCachedHomepageData = unstable_cache(
                 prisma.property.findMany({
                     where: {
                         ...publishedWhere,
-                        rentalDuration: 'short_term',
+                        rentalDuration: 'sale',
                     },
                     select: PROPERTY_CARD_SELECT,
                     orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
@@ -230,7 +230,7 @@ export const getCachedHomepageData = unstable_cache(
         return {
             destinations,
             featuredCities,
-            shortTermProperties: shortTermRows.map(serializePropertyCard),
+            saleProperties: saleRows.map(serializePropertyCard),
             longTermProperties: longTermRows.map(serializePropertyCard),
             chalets: chaletRows.map(serializePropertyCard),
             latestProperties: latestRows.map(serializePropertyCard),

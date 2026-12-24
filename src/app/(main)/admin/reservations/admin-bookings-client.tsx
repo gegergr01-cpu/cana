@@ -50,7 +50,7 @@ export function AdminBookingsClient({ bookings, filters }: Props) {
             <FilterBar
                 key={`${filters.search}:${filters.status}`}
                 search={filters.search}
-                placeholder="Référence, logement, voyageur ou hôte…"
+                placeholder="Référence, logement, client ou hôte…"
                 onSearch={(search) => applyFilter({ search })}
             >
                 <Select
@@ -72,7 +72,7 @@ export function AdminBookingsClient({ bookings, filters }: Props) {
                 head={[
                     'Référence',
                     'Logement & hôte',
-                    'Voyageur',
+                    'Client',
                     'Séjour',
                     'Montant',
                     'Statut & Règlements',
@@ -122,7 +122,7 @@ export function AdminBookingsClient({ bookings, filters }: Props) {
                                 {formatDate(booking.check_out)}
                             </p>
                             <p className="text-zinc-500 dark:text-zinc-400">
-                                {plural(booking.guests, 'voyageur')}
+                                {plural(booking.guests, 'client')}
                             </p>
                         </td>
                         <td className="px-4 py-3 text-xs whitespace-nowrap tabular-nums">

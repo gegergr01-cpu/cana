@@ -166,7 +166,7 @@ export default async function HostMessagesPage({
                 ? `/admin/messages/${inq.reference}`
                 : `/logements/${inq.property.slug}`,
             type: 'inquiry' as const,
-            typeLabel: isSupportHandled ? 'Support Client (Paiement)' : 'Question voyageur (Chat)',
+            typeLabel: isSupportHandled ? 'Support Client (Paiement)' : 'Question client (Chat)',
             propertyTitle: inq.property.title,
             coverUrl,
             counterpartName: inq.guest.name,
@@ -208,8 +208,8 @@ export default async function HostMessagesPage({
                     <h1 className="text-2xl font-semibold">{pageHeading}</h1>
                     <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                         {hostContext.isAdmin && activeHost
-                            ? `Fils de discussion et questions voyageurs strictement isolés pour ${activeHost.name}`
-                            : 'Tous vos échanges directs avec les voyageurs concernant vos logements et séjours.'}
+                            ? `Fils de discussion et questions clients strictement isolés pour ${activeHost.name}`
+                            : 'Tous vos échanges directs avec les clients concernant vos logements et séjours.'}
                     </p>
                 </div>
             </div>
@@ -278,7 +278,7 @@ export default async function HostMessagesPage({
                             : 'Aucune conversation trouvée dans cette section.'}
                     </p>
                     <p className="mt-1 text-xs text-zinc-400 dark:text-zinc-500">
-                        Dès qu’un voyageur envoie un message ou pose une question sur un logement de {activeHost?.name ?? 'votre compte'}, la discussion apparaîtra ici.
+                        Dès qu’un client envoie un message ou pose une question sur un logement de {activeHost?.name ?? 'votre compte'}, la discussion apparaîtra ici.
                     </p>
                 </Card>
             ) : (

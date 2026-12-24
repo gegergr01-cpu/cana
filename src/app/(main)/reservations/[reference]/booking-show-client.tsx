@@ -44,7 +44,7 @@ function StatusMessage({ booking }: { booking: Booking }) {
                 return (
                     <Alert tone="info">
                         {isHost
-                            ? `Le voyageur a transmis un justificatif d’ordre de virement (${booking.transfer_type === 'instant' ? 'Virement instantané' : 'Virement SEPA'}). Veuillez vérifier votre compte bancaire pour confirmer le séjour.`
+                            ? `Le client a transmis un justificatif d’ordre de virement (${booking.transfer_type === 'instant' ? 'Virement instantané' : 'Virement SEPA'}). Veuillez vérifier votre compte bancaire pour confirmer le séjour.`
                             : `Votre ordre de virement ${booking.transfer_type === 'instant' ? 'instantané' : 'SEPA'} a bien été transmis. Vos dates restent bloquées. Réservation confirmée sous 24h sous réserve de réception du paiement.`}
                     </Alert>
                 );
@@ -52,7 +52,7 @@ function StatusMessage({ booking }: { booking: Booking }) {
             return (
                 <Alert tone="info">
                     {isHost
-                        ? `En attente du paiement du voyageur${deadline ? ` (jusqu’au ${deadline})` : ''}.`
+                        ? `En attente du paiement du client${deadline ? ` (jusqu’au ${deadline})` : ''}.`
                         : `Vos dates sont bloquées. Réglez le séjour${deadline ? ` avant le ${deadline}` : ''} pour le confirmer.`}
                 </Alert>
             );
@@ -79,7 +79,7 @@ function StatusMessage({ booking }: { booking: Booking }) {
                 <Alert tone="warning">
                     Cette réservation a été annulée.
                     {booking.refunded_amount > 0 &&
-                        ` ${formatPrice(booking.refunded_amount)} ${isHost ? 'ont été remboursés au voyageur' : 'vous ont été remboursés'}.`}
+                        ` ${formatPrice(booking.refunded_amount)} ${isHost ? 'ont été remboursés au client' : 'vous ont été remboursés'}.`}
                 </Alert>
             );
         case 'expired':
@@ -465,14 +465,14 @@ export function BookingShowClient({
                             <dt className="text-sm text-zinc-500 dark:text-zinc-400">
                                 {booking.rental_duration === 'long_term'
                                     ? 'Occupants'
-                                    : 'Voyageurs'}
+                                    : 'Clients'}
                             </dt>
                             <dd className="font-medium">
                                 {plural(
                                     booking.guests,
                                     booking.rental_duration === 'long_term'
                                         ? 'occupant'
-                                        : 'voyageur',
+                                        : 'client',
                                 )}
                             </dd>
                         </div>
@@ -481,7 +481,7 @@ export function BookingShowClient({
                                 {isHost
                                     ? booking.rental_duration === 'long_term'
                                         ? 'Locataire'
-                                        : 'Voyageur'
+                                        : 'Client'
                                     : 'Hôte'}
                             </dt>
                             <dd className="font-medium">
@@ -510,7 +510,7 @@ export function BookingShowClient({
                     {booking.special_requests && (
                         <section>
                             <h2 className="text-sm text-zinc-500 dark:text-zinc-400">
-                                Message du voyageur
+                                Message du client
                             </h2>
                             <p className="mt-1 whitespace-pre-line">
                                 {booking.special_requests}
@@ -803,13 +803,13 @@ export function BookingShowClient({
                 >
                     <p className="text-sm text-zinc-600 dark:text-zinc-400">
                         Les dates seront libérées et{' '}
-                        {isHost ? 'le voyageur' : 'l’hôte'} sera prévenu par
+                        {isHost ? 'le client' : 'l’hôte'} sera prévenu par
                         e-mail.
                     </p>
                     {booking.paid_at && (
                         <p className="rounded-lg bg-zinc-50 p-3 text-sm dark:bg-zinc-900">
                             {booking.refund_if_cancelled > 0
-                                ? `${isHost ? 'Le voyageur sera remboursé' : 'Vous serez remboursé'} de ${formatPrice(booking.refund_if_cancelled)} sur ${formatPrice(booking.total_price)}.`
+                                ? `${isHost ? 'Le client sera remboursé' : 'Vous serez remboursé'} de ${formatPrice(booking.refund_if_cancelled)} sur ${formatPrice(booking.total_price)}.`
                                 : 'Aucun remboursement ne sera effectué.'}
                         </p>
                     )}

@@ -24,36 +24,33 @@ export type HeroSlide = {
  */
 export const HERO_SLIDES: HeroSlide[] = [
     {
-        id: 'short-term',
-        badge: 'Location courte durée · Séjours & week-ends',
-        title: 'Trouvez votre séjour idéal',
-        subtitle:
-            'Des locations de vacances uniques, pour des moments inoubliables.',
-        image: '/images/hero/hero-CanaLoc.png',
-        imageAlt:
-            'Villa lumineuse avec piscine à débordement face à la mer au coucher du soleil',
-        ctaLabel: 'Explorer les séjours',
-        ctaHref: '/logements?rental_duration=short_term',
-    },
-    {
         id: 'long-term',
-        badge: 'Location longue durée · Au mois',
+        badge: 'Location classique · Bail d’habitation',
         title: 'Votre prochain chez-vous, en toute sérénité',
         subtitle:
-            'Appartements, maisons et chalets à louer au mois avec loyer, charges et caution calculés clairement en ligne.',
-        ctaLabel: 'Découvrir la longue durée',
+            'Maisons, appartements, condos et chalets à louer au mois avec loyer, charges et caution détaillés en toute transparence.',
+        ctaLabel: 'Voir les locations',
         ctaHref: '/logements?rental_duration=long_term',
+    },
+    {
+        id: 'sale',
+        badge: 'Vente immobilière · Achat de biens',
+        title: 'Achetez le bien immobilier qui vous correspond',
+        subtitle:
+            'Découvrez nos maisons, appartements, condos et chalets à vendre et planifiez vos visites directement avec les propriétaires.',
+        ctaLabel: 'Voir les biens à vendre',
+        ctaHref: '/logements?rental_duration=sale',
     },
 ];
 
 const QUICK_LINKS = [
     {
-        label: 'Locations courte durée',
-        href: '/logements?rental_duration=short_term',
-    },
-    {
         label: 'Locations classiques',
         href: '/logements?rental_duration=long_term',
+    },
+    {
+        label: 'Biens à vendre',
+        href: '/logements?rental_duration=sale',
     },
     {
         label: 'Toutes les annonces',

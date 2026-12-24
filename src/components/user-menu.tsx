@@ -8,7 +8,7 @@ import { logoutAction } from '@/lib/actions/auth';
 import type { User } from '@/types';
 
 const roleLabels: Record<User['role'], string> = {
-    client: 'Voyageur',
+    client: 'Client',
     host: 'Hôte',
     admin: 'Administrateur',
 };

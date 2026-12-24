@@ -140,7 +140,7 @@ export function ProfileClient({
         <>
             <SectionCard
                 title="Informations personnelles"
-                description="Votre nom est visible par les hôtes et les voyageurs avec qui vous échangez."
+                description="Votre nom est visible par les hôtes et les clients avec qui vous échangez."
             >
                 <form
                     onSubmit={(event) => void handleProfileSubmit(event)}
@@ -378,7 +378,7 @@ export function ProfileClient({
                                 label="Présentation / Bio de l’hôte"
                                 htmlFor="bio"
                                 error={profileErrors.bio}
-                                hint="Présentez votre activité, votre équipe et votre engagement envers vos voyageurs ou locataires."
+                                hint="Présentez votre activité, votre équipe et votre engagement envers vos clients ou locataires."
                             >
                                 <Textarea
                                     id="bio"

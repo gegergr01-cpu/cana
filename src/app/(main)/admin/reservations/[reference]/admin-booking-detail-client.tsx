@@ -108,7 +108,7 @@ export function AdminBookingDetailClient({
                                 size: 'sm',
                             })}
                         >
-                            <span>Aperçu public voyageur ↗</span>
+                            <span>Aperçu public client ↗</span>
                         </Link>
                     </div>
                 </div>
@@ -116,7 +116,7 @@ export function AdminBookingDetailClient({
 
             {/* Layout in 2 columns */}
             <div className="grid gap-6 lg:grid-cols-[1fr_24rem]">
-                {/* Colonne gauche : Séjour, Logement, Voyageur, Hôte */}
+                {/* Colonne gauche : Séjour, Logement, Client, Hôte */}
                 <div className="flex flex-col gap-6">
                     {/* Carte 1 : Détails du séjour */}
                     <Card className="flex flex-col gap-6 p-6 sm:p-7">
@@ -162,10 +162,10 @@ export function AdminBookingDetailClient({
 
                             <div className="flex flex-col rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/60">
                                 <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                                    Voyageurs
+                                    Clients
                                 </span>
                                 <span className="mt-1 font-bold text-zinc-900 dark:text-zinc-100">
-                                    {plural(booking.guests, 'voyageur')}
+                                    {plural(booking.guests, 'client')}
                                 </span>
                             </div>
                         </div>
@@ -173,7 +173,7 @@ export function AdminBookingDetailClient({
                         {booking.special_requests && (
                             <div className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
                                 <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                                    Demandes particulières du voyageur :
+                                    Demandes particulières du client :
                                 </span>
                                 <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">
                                     {booking.special_requests}
@@ -245,13 +245,13 @@ export function AdminBookingDetailClient({
                         </div>
                     </Card>
 
-                    {/* Carte 3 : Intervenants (Voyageur & Hôte) */}
+                    {/* Carte 3 : Intervenants (Client & Hôte) */}
                     <div className="grid gap-6 sm:grid-cols-2">
-                        {/* Voyageur */}
+                        {/* Client */}
                         <Card className="flex flex-col justify-between p-6">
                             <div>
                                 <span className="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">
-                                    Voyageur / Client
+                                    Client / Client
                                 </span>
                                 <h3 className="mt-1 text-base font-bold text-zinc-900 dark:text-zinc-100">
                                     {booking.guest.name}
@@ -497,7 +497,7 @@ export function AdminBookingDetailClient({
                                 Annulation administrative
                             </h3>
                             <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                                Vous pouvez annuler cette réservation si nécessaire. Le voyageur et l&apos;hôte seront automatiquement notifiés.
+                                Vous pouvez annuler cette réservation si nécessaire. Le client et l&apos;hôte seront automatiquement notifiés.
                             </p>
                             <Button
                                 variant="danger"

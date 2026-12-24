@@ -432,7 +432,7 @@ export async function closeInquiryAndSendRecapAction(
 
     // Si le bien est géré par la conciergerie (Admin), envoyer un email récapitulatif complet au propriétaire
     if (inquiry.isManagedByAdmin && inquiry.host.email) {
-        const clientLabel = isLongTerm ? 'Candidat locataire' : 'Voyageur';
+        const clientLabel = isLongTerm ? 'Candidat locataire' : 'Acheteur / Client';
         const spaceLabel = isLongTerm ? 'espace propriétaire' : 'espace hôte';
 
         const messageLines = inquiry.messages.map((m) => {

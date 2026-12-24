@@ -281,7 +281,7 @@ export async function createBookingForProperty(input: {
 
         if (input.guests < 1 || input.guests > property.maxGuests) {
             throw new DomainError(
-                `Ce logement accepte au maximum ${property.maxGuests} voyageur(s).`,
+                `Ce logement accepte au maximum ${property.maxGuests} client(s).`,
             );
         }
 

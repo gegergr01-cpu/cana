@@ -242,7 +242,7 @@ export default async function AdminDashboardPage() {
         { label: 'Paiements attendus', value: awaitingPayment },
         { label: 'Séjours à venir', value: upcomingStays },
         {
-            label: 'Hôtes / voyageurs',
+            label: 'Hôtes / clients',
             value: `${hostsCount} / ${travelersCount}`,
         },
     ];

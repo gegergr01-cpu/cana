@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 const roles = [
     {
         value: 'client' as const,
-        label: 'Voyageur',
+        label: 'Client (Locataire / Acheteur)',
         description: 'Je cherche un logement pour mes séjours.',
     },
     {

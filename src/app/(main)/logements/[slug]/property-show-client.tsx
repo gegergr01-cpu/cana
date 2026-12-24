@@ -665,10 +665,10 @@ function BookingCard({
                 )}
             </div>
 
-            {/* Voyageurs */}
+            {/* Clients */}
             <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                    <Label htmlFor="guests-stepper">Voyageurs</Label>
+                    <Label htmlFor="guests-stepper">Clients</Label>
                     <span className="text-xs text-zinc-500 dark:text-zinc-400">
                         Capacité max. {property.max_guests} {plural(property.max_guests, 'personne')}
                     </span>
@@ -682,12 +682,12 @@ function BookingCard({
                         onClick={() => onGuestsChange(Math.max(1, guests - 1))}
                         disabled={guests <= 1}
                         className="flex size-8 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-base font-semibold text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900 disabled:cursor-not-allowed disabled:opacity-30 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-zinc-100"
-                        aria-label="Diminuer le nombre de voyageurs"
+                        aria-label="Diminuer le nombre de clients"
                     >
                         −
                     </button>
                     <div className="flex items-center gap-1.5 font-semibold text-zinc-900 dark:text-zinc-100">
-                        <span className="text-sm font-semibold">{plural(guests, 'voyageur')}</span>
+                        <span className="text-sm font-semibold">{plural(guests, 'client')}</span>
                         {guests === property.max_guests && (
                             <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
                                 Capacité max
@@ -701,7 +701,7 @@ function BookingCard({
                         }
                         disabled={guests >= property.max_guests}
                         className="flex size-8 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-base font-semibold text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900 disabled:cursor-not-allowed disabled:opacity-30 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-zinc-100"
-                        aria-label="Augmenter le nombre de voyageurs"
+                        aria-label="Augmenter le nombre de clients"
                     >
                         +
                     </button>
@@ -922,7 +922,7 @@ function HostReviewsSlider({
                     Nouvel hôte de confiance
                 </h4>
                 <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                    {hostName} est prêt à vous accueillir. Réservez votre séjour et soyez le premier voyageur à partager votre expérience !
+                    {hostName} est prêt à vous accueillir. Réservez votre séjour et soyez le premier client à partager votre expérience !
                 </p>
             </div>
         );
@@ -1195,7 +1195,7 @@ export function PropertyShowClient({
                                         <span>
                                             {isLongTerm
                                                 ? (property.furnishing_label ?? 'Meublé')
-                                                : plural(property.max_guests, 'voyageur')}
+                                                : plural(property.max_guests, 'client')}
                                         </span>
                                     </span>
 
@@ -1918,7 +1918,7 @@ export function PropertyShowClient({
                     <section id="avis" className="flex flex-col gap-6">
                         <div className="flex flex-wrap items-baseline gap-3">
                             <h2 className="text-lg font-semibold">
-                                Avis des voyageurs
+                                Avis des clients
                             </h2>
                             <RatingSummary
                                 average={displayRating}

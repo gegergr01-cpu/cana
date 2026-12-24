@@ -11,68 +11,68 @@ import type { PropertyCard as PropertyCardData } from '@/types';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-    title: 'Locations courte & longue durée | CanaLoc',
+    title: 'Location classique & Vente immobilière | CanaLoc',
     description:
-        'CanaLoc : appartements, chalets et locations longue durée en France et à l’international, avec paiement sécurisé en ligne.',
+        'CanaLoc : annonces immobilières en location classique et à la vente — Maisons, Appartements, Condos et Chalets.',
 };
 
 const travelerSteps = [
     {
-        title: 'Trouvez le logement idéal',
+        title: 'Trouvez le bien idéal',
         description:
-            'Filtrez par destination, formule courte ou longue durée, type de bien et budget.',
+            'Filtrez par ville, transaction (Location classique ou Vente), type de bien (Maison, Appartement, Condo, Chalet) et budget.',
     },
     {
-        title: 'Transparence tarifaire totale',
+        title: 'Transparence financière totale',
         description:
-            'Tarif à la nuitée ou détail complet loyer, charges et caution sans frais cachés.',
+            'Loyer mensuel, charges et caution pour la location, ou prix de vente net pour l’achat, sans frais cachés.',
     },
     {
-        title: 'Réservation & paiement sécurisés',
+        title: 'Visites & échanges directs',
         description:
-            'Réservation instantanée ou sur validation, et messagerie directe avec votre hôte.',
+            'Planifiez vos visites en ligne et échangez directement avec les propriétaires vérifiés.',
     },
 ];
 
 const hostSteps = [
     {
-        title: 'Publiez votre bien en autonomie',
+        title: 'Déposez votre annonce facilement',
         description:
-            'Courte durée ou longue durée, taxonomie personnalisable, photos avec couverture et galerie.',
+            'Choisissez Location classique ou Vente, renseignez les caractéristiques du bien et ajoutez vos photos.',
     },
     {
-        title: 'Pilotez vos conditions',
+        title: 'Maîtrisez vos conditions',
         description:
-            'Fixez loyer, caution hors charges, mois d’avance ou tarifs à la nuitée selon vos besoins.',
+            'Fixez librement votre loyer, vos charges, votre caution ou votre prix de vente selon votre projet.',
     },
     {
-        title: 'Gestion simplifiée & conciergerie',
+        title: 'Suivi centralisé',
         description:
-            'Gérez directement vos annonces ou confiez l’exploitation en conciergerie depuis votre espace.',
+            'Gérez vos annonces, demandes de visites et messages depuis un seul espace propriétaire.',
     },
 ];
 
 const trustPillars = [
     {
-        badge: 'Séjours & Baux',
+        badge: 'Location & Vente',
         tone: 'primary' as const,
-        title: 'Courte & longue durée au même endroit',
+        title: 'Location classique et vente réunies',
         description:
-            'Passez d’une escapade de quelques nuits à une location mensuelle avec loyer, charges et caution clairement calculés.',
+            'Consultez des annonces qualifiées de maisons, appartements, condos et chalets à louer au mois ou à acheter.',
     },
     {
-        badge: 'Paiement en ligne',
+        badge: 'Annonces vérifiées',
         tone: 'secondary' as const,
-        title: 'Transactions protégées par Stripe',
+        title: 'Qualité et clarté des informations',
         description:
-            'Règlement du séjour ou du montant d’entrée en ligne, avec suivi complet depuis votre espace.',
+            'Superficie, pièces, diagnostics énergétiques (DPE/GES) et conditions financières clairement affichés.',
     },
     {
-        badge: 'Propriétaires & Conciergerie',
+        badge: 'Propriétaires',
         tone: 'primary' as const,
-        title: 'Pensé pour les propriétaires exigeants',
+        title: 'Pensé pour louer ou vendre vite',
         description:
-            'Validation de chaque annonce, calendrier de disponibilités et accompagnement dédié.',
+            'Publication guidée étape par étape, gestion des visites et messagerie intégrée.',
     },
 ];
 
@@ -213,7 +213,7 @@ export default async function HomePage() {
     const {
         destinations,
         featuredCities,
-        shortTermProperties,
+        saleProperties,
         longTermProperties,
         chalets,
         latestProperties,
@@ -239,8 +239,8 @@ export default async function HomePage() {
                                     Destinations incontournables
                                 </h2>
                                 <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                                    Explorez nos villes actives en court séjour
-                                    comme en location longue durée.
+                                    Explorez nos villes actives en location
+                                    classique comme à la vente.
                                 </p>
                             </div>
                             <Link
@@ -285,43 +285,43 @@ export default async function HomePage() {
             )}
 
             <ShowcaseSection
-                id="saisonnier"
-                badge="Séjours vacances"
-                badgeTone="primary"
-                title="Locations saisonnières"
-                description="Appartements équipés, studios et refuges chaleureux à réserver à la nuitée pour vos séjours et vacances."
-                viewAllHref="/logements?rental_duration=short_term"
-                viewAllLabel="Toutes les locations saisonnières"
-                items={shortTermProperties}
-                emptyTitle="Séjours de vacances bientôt disponibles"
-                emptyDescription="Aucune location saisonnière disponible actuellement. Publiez votre logement ou explorez notre catalogue."
-            />
-
-            <ShowcaseSection
                 id="longue-duree"
-                badge="Bail d’habitation"
+                badge="Location classique"
                 badgeTone="secondary"
-                title="Locations classiques"
-                description="Habitations au mois pour y vivre à l’année. Loyer mensuel net, charges détaillées, caution transparente et prise de rendez-vous pour visite."
+                title="Biens en location classique"
+                description="Maisons, appartements, condos et chalets à louer au mois. Loyer mensuel net, charges détaillées, caution transparente et prise de rendez-vous pour visite."
                 viewAllHref="/logements?rental_duration=long_term"
                 viewAllLabel="Toutes les locations classiques"
                 items={longTermProperties}
                 emptyTitle="Louez à l’année avec bail d’habitation et visites simplifiées"
                 emptyDescription="Propriétaires : proposez vos biens en location classique au mois avec gestion des créneaux de visite."
+            />
+
+            <ShowcaseSection
+                id="ventes"
+                badge="Vente immobilière"
+                badgeTone="primary"
+                title="Biens immobiliers à vendre"
+                description="Maisons familiales, appartements, condos et chalets disponibles à l’achat. Consultez les caractéristiques complètes et organisez votre visite."
+                viewAllHref="/logements?rental_duration=sale"
+                viewAllLabel="Tous les biens à vendre"
+                items={saleProperties}
+                emptyTitle="Biens à vendre bientôt disponibles"
+                emptyDescription="Vous vendez une maison, un appartement, un condo ou un chalet ? Déposez votre annonce de vente sur CanaLoc."
                 className="border-y border-zinc-200 bg-secondary-50/35 dark:border-zinc-800 dark:bg-secondary-950/25"
             />
 
             <ShowcaseSection
                 id="chalets"
-                badge="Nature & Évasion"
+                badge="Chalets"
                 badgeTone="secondary"
-                title="Chalets d’exception"
-                description="Des refuges chaleureux à la montagne ou au vert, pour se ressourcer en toute saison."
+                title="Chalets à louer ou à vendre"
+                description="Des chalets de caractère à la montagne ou au vert, disponibles en location classique ou à l’achat."
                 viewAllHref="/logements?types[]=chalet"
                 viewAllLabel="Tous les chalets"
                 items={chalets}
                 emptyTitle="Des chalets recherchés toute l’année"
-                emptyDescription="Vous possédez un chalet ? Publiez-le sur CanaLoc en courte ou longue durée."
+                emptyDescription="Vous possédez un chalet ? Publiez-le sur CanaLoc en location classique ou à la vente."
             />
 
             {latestProperties.length > 0 && (
@@ -379,12 +379,12 @@ export default async function HomePage() {
 
                     <div className="mt-10 grid gap-6 md:grid-cols-2">
                         <StepList
-                            heading="Pour les voyageurs & locataires"
+                            heading="Pour les locataires & acheteurs"
                             accent="primary"
                             steps={travelerSteps}
                         />
                         <StepList
-                            heading="Pour les propriétaires & hôtes"
+                            heading="Pour les propriétaires & vendeurs"
                             accent="secondary"
                             steps={hostSteps}
                         />
@@ -396,16 +396,16 @@ export default async function HomePage() {
                 <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-linear-to-r from-secondary-800 via-secondary-900 to-secondary-950 p-8 text-white sm:flex-row sm:items-center sm:p-10">
                     <div className="max-w-xl">
                         <p className="text-xs font-semibold tracking-wider text-primary-300 uppercase">
-                            Propriétaires & Conciergerie
+                            Propriétaires & Vendeurs
                         </p>
                         <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">
-                            Prêt à publier votre appartement, maison, gîte ou
+                            Prêt à publier votre maison, appartement, condo ou
                             chalet ?
                         </h2>
                         <p className="mt-2 text-sm text-secondary-100">
-                            Choisissez entre location courte durée à la nuitée
-                            ou location longue durée au mois, en gestion directe
-                            ou en conciergerie.
+                            Déposez votre annonce en quelques minutes selon
+                            votre projet : location classique ou vente
+                            immobilière.
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-3">
