@@ -231,7 +231,7 @@ export function PropertyInquiryChatDrawer({
                             <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white p-1 ring-2 ring-primary-500 shadow-xs dark:bg-zinc-800">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
-                                    src="/images/logos/logo-icon.svg"
+                                    src="/favicon.png"
                                     alt="CanaLoc"
                                     className="size-7 object-contain"
                                 />
@@ -379,7 +379,7 @@ export function PropertyInquiryChatDrawer({
                                                 {isSupportMsg && (
                                                     /* eslint-disable-next-line @next/next/no-img-element */
                                                     <img
-                                                        src="/images/logos/logo-icon.svg"
+                                                        src="/favicon.png"
                                                         alt="CanaLoc"
                                                         className="size-3.5 object-contain"
                                                     />

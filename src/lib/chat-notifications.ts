@@ -123,8 +123,8 @@ export function sendChatPushNotification(options: {
     try {
         const notification = new window.Notification(options.title, {
             body: options.body,
-            icon: '/images/logos/logo-icon.svg',
-            badge: '/images/logos/logo-icon.svg',
+            icon: '/favicon.png',
+            badge: '/favicon.png',
             tag: options.tag,
         });
 

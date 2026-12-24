@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
         'CanaLoc : Location classique et vente de maisons, appartements, condos et chalets.';
     const rawBaseUrl = seo.canonicalBaseUrl.trim() || env.appUrl;
     const baseUrl = rawBaseUrl.replace(/\/$/, '');
-    const ogImage = seo.ogImage.trim() || `${baseUrl}/favicon.svg`;
+    const ogImage = seo.ogImage.trim() || `${baseUrl}/favicon.png`;
 
     const keywords = seo.metaKeywords
         ? seo.metaKeywords
@@ -77,10 +77,7 @@ export async function generateMetadata(): Promise<Metadata> {
             ...(seo.twitterHandle ? { creator: seo.twitterHandle } : {}),
         },
         icons: {
-            icon: [
-                { url: '/favicon.svg', type: 'image/svg+xml' },
-                { url: '/favicon.ico', sizes: 'any' },
-            ],
+            icon: [{ url: '/favicon.png', type: 'image/png' }],
             apple: '/apple-touch-icon.png',
         },
         robots:
