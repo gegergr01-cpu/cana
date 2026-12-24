@@ -4,8 +4,8 @@ import { buttonClasses } from '@/components/button';
 import { Badge, Card, Container } from '@/components/card';
 import { HeroSlider } from '@/components/hero-slider';
 import { PropertyCard } from '@/components/property-card';
+import { PropertyShowcaseTabs } from '@/components/property-showcase-tabs';
 import { getCachedHomepageData } from '@/lib/cache';
-import { plural } from '@/lib/format';
 import type { PropertyCard as PropertyCardData } from '@/types';
 
 export const dynamic = 'force-dynamic';
@@ -212,10 +212,8 @@ function ShowcaseSection({
 export default async function HomePage() {
     const {
         destinations,
-        featuredCities,
         saleProperties,
         longTermProperties,
-        chalets,
         latestProperties,
     } = await getCachedHomepageData();
 
@@ -223,81 +221,21 @@ export default async function HomePage() {
         <>
             <HeroSlider destinations={destinations} />
 
-            {featuredCities.length > 0 && (
-                <section
-                    className="border-b border-zinc-200 bg-zinc-50/70 dark:border-zinc-800 dark:bg-zinc-900/40"
-                    aria-labelledby="destinations-heading"
-                >
-                    <Container className="py-12">
-                        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                            <div>
-                                <Badge tone="primary">Destinations</Badge>
-                                <h2
-                                    id="destinations-heading"
-                                    className="mt-2 text-2xl font-semibold sm:text-3xl"
-                                >
-                                    Destinations incontournables
-                                </h2>
-                                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                                    Explorez nos villes actives en location
-                                    classique comme à la vente.
-                                </p>
-                            </div>
-                            <Link
-                                href="/logements"
-                                className={buttonClasses({
-                                    variant: 'outline',
-                                    size: 'sm',
-                                })}
-                            >
-                                Voir tout le catalogue
-                            </Link>
-                        </div>
-                        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                            {featuredCities.map((city) => (
-                                <li key={city.name}>
-                                    <Link
-                                        href={`/logements?destination=${encodeURIComponent(city.name)}`}
-                                        className="group flex flex-col justify-between gap-2 rounded-2xl border border-zinc-200 bg-white px-4 py-4 shadow-xs transition hover:border-primary-400 hover:bg-primary-50/40 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-primary-700 dark:hover:bg-primary-950/40"
-                                    >
-                                        <div>
-                                            <span className="font-semibold text-zinc-900 group-hover:text-primary-600 dark:text-zinc-100 dark:group-hover:text-primary-400">
-                                                {city.name}
-                                            </span>
-                                            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                                                {city.country}
-                                            </p>
-                                        </div>
-                                        <span className="text-xs font-medium text-secondary-700 dark:text-secondary-300">
-                                            {city.listings > 0
-                                                ? plural(
-                                                      city.listings,
-                                                      'logement',
-                                                  )
-                                                : 'Découvrir les annonces'}
-                                        </span>
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </Container>
-                </section>
-            )}
-
-            <ShowcaseSection
+            <PropertyShowcaseTabs
                 id="longue-duree"
                 badge="Location classique"
                 badgeTone="secondary"
                 title="Biens en location classique"
                 description="Maisons, appartements, condos et chalets à louer au mois. Loyer mensuel net, charges détaillées, caution transparente et prise de rendez-vous pour visite."
                 viewAllHref="/logements?rental_duration=long_term"
-                viewAllLabel="Toutes les locations classiques"
+                viewAllLabel="Toutes les locations"
+                postHref="/hote/logements/nouveau?type=long_term"
                 items={longTermProperties}
                 emptyTitle="Louez à l’année avec bail d’habitation et visites simplifiées"
                 emptyDescription="Propriétaires : proposez vos biens en location classique au mois avec gestion des créneaux de visite."
             />
 
-            <ShowcaseSection
+            <PropertyShowcaseTabs
                 id="ventes"
                 badge="Vente immobilière"
                 badgeTone="primary"
@@ -305,23 +243,11 @@ export default async function HomePage() {
                 description="Maisons familiales, appartements, condos et chalets disponibles à l’achat. Consultez les caractéristiques complètes et organisez votre visite."
                 viewAllHref="/logements?rental_duration=sale"
                 viewAllLabel="Tous les biens à vendre"
+                postHref="/hote/logements/nouveau?type=sale"
                 items={saleProperties}
                 emptyTitle="Biens à vendre bientôt disponibles"
                 emptyDescription="Vous vendez une maison, un appartement, un condo ou un chalet ? Déposez votre annonce de vente sur CanaLoc."
                 className="border-y border-zinc-200 bg-secondary-50/35 dark:border-zinc-800 dark:bg-secondary-950/25"
-            />
-
-            <ShowcaseSection
-                id="chalets"
-                badge="Chalets"
-                badgeTone="secondary"
-                title="Chalets à louer ou à vendre"
-                description="Des chalets de caractère à la montagne ou au vert, disponibles en location classique ou à l’achat."
-                viewAllHref="/logements?types[]=chalet"
-                viewAllLabel="Tous les chalets"
-                items={chalets}
-                emptyTitle="Des chalets recherchés toute l’année"
-                emptyDescription="Vous possédez un chalet ? Publiez-le sur CanaLoc en location classique ou à la vente."
             />
 
             {latestProperties.length > 0 && (

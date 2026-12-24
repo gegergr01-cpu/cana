@@ -184,11 +184,21 @@ export function PropertyCard({
                                         : `+${formatPrice(property.monthly_charges)} charges`}
                                 </span>
                             </div>
-                            <div className="border-t border-zinc-200/70 pt-2 text-xs font-medium text-zinc-600 dark:border-zinc-800/70 dark:text-zinc-400">
-                                Caution :{' '}
-                                <strong className="font-bold text-zinc-900 dark:text-zinc-100">
-                                    {formatPrice(property.security_deposit)}
-                                </strong>
+                            <div className="border-t border-zinc-200/70 pt-2 flex items-center justify-between gap-2 text-xs font-medium text-zinc-600 dark:border-zinc-800/70 dark:text-zinc-400">
+                                <span>
+                                    Caution :{' '}
+                                    <strong className="font-bold text-zinc-900 dark:text-zinc-100">
+                                        {formatPrice(property.security_deposit)}
+                                    </strong>
+                                </span>
+                                <span className="truncate text-zinc-500 dark:text-zinc-400">
+                                    {property.bedrooms > 0
+                                        ? plural(property.bedrooms, 'ch.')
+                                        : 'Studio'}
+                                    {property.bathrooms > 0
+                                        ? ` · ${property.bathrooms} sdb`
+                                        : ''}
+                                </span>
                             </div>
                         </div>
 

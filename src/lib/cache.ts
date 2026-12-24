@@ -181,7 +181,7 @@ export const getCachedHomepageData = unstable_cache(
                     },
                     select: PROPERTY_CARD_SELECT,
                     orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
-                    take: 4,
+                    take: 24,
                 }),
                 prisma.property.findMany({
                     where: {
@@ -190,7 +190,7 @@ export const getCachedHomepageData = unstable_cache(
                     },
                     select: PROPERTY_CARD_SELECT,
                     orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }],
-                    take: 4,
+                    take: 24,
                 }),
                 prisma.property.findMany({
                     where: {

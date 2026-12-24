@@ -49,11 +49,6 @@ export function AdminLayout({ children }: { children: ReactNode }) {
                             icon: 'plus',
                         },
                         {
-                            label: 'Réservations',
-                            href: '/admin/reservations',
-                            icon: 'calendar',
-                        },
-                        {
                             label: 'Visites de logements',
                             href: '/admin/visites',
                             icon: 'map-pin',
