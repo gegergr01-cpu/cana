@@ -133,6 +133,7 @@ model Property {
     furnishingType    String?   @default("furnished") @map("furnishing_type") @db.VarChar(20)
     bookingMode       String    @default("request") @map("booking_mode") @db.VarChar(20)
     address           String?
+    borough           String?   @db.VarChar(120)
     postalCode        String?   @map("postal_code") @db.VarChar(20)
     latitude          Decimal?  @db.Decimal(10, 7)
     longitude         Decimal?  @db.Decimal(10, 7)
@@ -152,6 +153,12 @@ model Property {
     advanceRentMonths Int       @default(1) @map("advance_rent_months")
     minLeaseMonths    Int       @default(12) @map("min_lease_months")
     surfaceArea            Int?     @map("surface_area")
+    totalRooms             Int?     @map("total_rooms")
+    condoType              String?  @map("condo_type") @db.VarChar(80)
+    constructionYear       Int?     @map("construction_year")
+    fireplaceType          String?  @map("fireplace_type") @db.VarChar(120)
+    accessibility          String?  @db.VarChar(255)
+    additionalFeatures     String?  @map("additional_features") @db.Text
     toilets                Int?     @map("toilets")
     floorNumber            Int?     @map("floor_number")
     totalFloors            Int?     @map("total_floors")

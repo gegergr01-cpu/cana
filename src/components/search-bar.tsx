@@ -174,7 +174,7 @@ export function SearchBar({
                         onBlur={() =>
                             setTimeout(() => setShowSuggestions(false), 150)
                         }
-                        placeholder="Ville ou région (ex. Paris, Lyon...)"
+                        placeholder="Ville ou arrondissement (ex. Montréal, Rosemont...)"
                         autoComplete="off"
                     />
                     {showSuggestions && filteredDestinations.length > 0 && (

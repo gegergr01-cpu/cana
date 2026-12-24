@@ -55,25 +55,6 @@ export function PropertyCard({
                                 </svg>
                                 <span>Location classique</span>
                             </div>
-
-                            {/* Pillule Bail min. 1 an */}
-                            <div className="flex items-center gap-1.5 rounded-full border border-amber-200/80 bg-amber-50/95 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 shadow-sm backdrop-blur-xs dark:border-amber-800 dark:bg-amber-950/80 dark:text-amber-200">
-                                <svg
-                                    viewBox="0 0 20 20"
-                                    fill="currentColor"
-                                    className="size-3.5 text-amber-600 dark:text-amber-400"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        fillRule="evenodd"
-                                        d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 0 0 0-1.5h-3.25V5Z"
-                                        clipRule="evenodd"
-                                    />
-                                </svg>
-                                <span>
-                                    Bail min. {formatLeaseDuration(property.min_lease_months)}
-                                </span>
-                            </div>
                         </>
                     ) : (
                         <>
@@ -135,7 +116,9 @@ export function PropertyCard({
                                 />
                             </svg>
                             <span className="truncate">
-                                {property.city}, {property.country}
+                                {property.borough
+                                    ? `${property.borough}, ${property.city}`
+                                    : `${property.city}, ${property.country}`}
                             </span>
                         </p>
                         <RatingSummary
@@ -185,18 +168,12 @@ export function PropertyCard({
                                 </span>
                             </div>
                             <div className="border-t border-zinc-200/70 pt-2 flex items-center justify-between gap-2 text-xs font-medium text-zinc-600 dark:border-zinc-800/70 dark:text-zinc-400">
-                                <span>
-                                    Caution :{' '}
-                                    <strong className="font-bold text-zinc-900 dark:text-zinc-100">
-                                        {formatPrice(property.security_deposit)}
-                                    </strong>
-                                </span>
                                 <span className="truncate text-zinc-500 dark:text-zinc-400">
                                     {property.bedrooms > 0
-                                        ? plural(property.bedrooms, 'ch.')
+                                        ? plural(property.bedrooms, 'chambre')
                                         : 'Studio'}
                                     {property.bathrooms > 0
-                                        ? ` · ${property.bathrooms} sdb`
+                                        ? ` · ${plural(property.bathrooms, 'salle de bain')}`
                                         : ''}
                                 </span>
                             </div>

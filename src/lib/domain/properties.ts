@@ -131,6 +131,8 @@ export const PROPERTY_CARD_SELECT = {
     id: true,
     slug: true,
     title: true,
+    borough: true,
+    surfaceArea: true,
     rentalDuration: true,
     furnishingType: true,
     pricePerNight: true,
@@ -181,6 +183,8 @@ export type PropertyCardRecord = {
     id: number;
     slug: string;
     title: string;
+    borough?: string | null;
+    surfaceArea?: number | null;
     rentalDuration: string;
     furnishingType?: string | null;
     pricePerNight: number;
@@ -236,6 +240,7 @@ export function serializePropertyCard(property: PropertyCardRecord): PropertyCar
         furnishing_type: furnishingType,
         furnishing_label: furnishingLabel,
         city: property.city?.name ?? '',
+        borough: property.borough ?? null,
         country: property.city?.country.name ?? '',
         cover_url: cover
             ? resolveThumbnailUrl(
@@ -436,6 +441,12 @@ export async function searchPublishedProperties(
     if (filters.destination) {
         andClauses.push({
             OR: [
+                {
+                    borough: {
+                        contains: filters.destination,
+                        mode: 'insensitive',
+                    },
+                },
                 {
                     city: {
                         is: {
@@ -821,6 +832,7 @@ const getCachedPropertyDetailForViewer = cache(
                 row.ratingAverage !== null ? Number(row.ratingAverage) : null,
             reviews_count: row.reviewsCount,
             city: row.city?.name ?? '',
+            borough: row.borough ?? null,
             country: row.city?.country.name ?? '',
             address: row.address,
             postal_code: row.postalCode,
@@ -847,6 +859,12 @@ const getCachedPropertyDetailForViewer = cache(
             advance_rent_months: row.advanceRentMonths,
             min_lease_months: row.minLeaseMonths ?? 12,
             surface_area: row.surfaceArea ?? null,
+            total_rooms: row.totalRooms ?? null,
+            condo_type: row.condoType ?? null,
+            construction_year: row.constructionYear ?? null,
+            fireplace_type: row.fireplaceType ?? null,
+            accessibility: row.accessibility ?? null,
+            additional_features: row.additionalFeatures ?? null,
             toilets: row.toilets ?? null,
             floor_number: row.floorNumber ?? null,
             total_floors: row.totalFloors ?? null,
@@ -1048,6 +1066,7 @@ export async function getHostPropertyForEdit(
         city_id: row.cityId,
         city_name: row.city?.name ?? null,
         address: row.address,
+        borough: row.borough ?? null,
         postal_code: row.postalCode,
         latitude: row.latitude !== null ? Number(row.latitude) : null,
         longitude: row.longitude !== null ? Number(row.longitude) : null,

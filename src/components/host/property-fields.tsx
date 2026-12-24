@@ -32,6 +32,7 @@ export type PropertyEditableFields = Pick<
     | 'description'
     | 'city_id'
     | 'address'
+    | 'borough'
     | 'postal_code'
     | 'latitude'
     | 'longitude'
@@ -53,6 +54,12 @@ export type PropertyEditableFields = Pick<
     | 'advance_rent_months'
     | 'min_lease_months'
     | 'surface_area'
+    | 'total_rooms'
+    | 'condo_type'
+    | 'construction_year'
+    | 'fireplace_type'
+    | 'accessibility'
+    | 'additional_features'
     | 'toilets'
     | 'floor_number'
     | 'total_floors'
@@ -374,6 +381,20 @@ export function LocationFields({
                 )}
             </Field>
             <Field
+                label="Arrondissement / Quartier"
+                htmlFor="borough"
+                error={errors.borough}
+                hint="Facultatif — permet aux visiteurs de rechercher par arrondissement (ex. Rosemont, Plateau-Mont-Royal...)."
+            >
+                <Input
+                    id="borough"
+                    name="borough"
+                    defaultValue={property.borough ?? ''}
+                    placeholder="Ex. Rosemont–La Petite-Patrie"
+                    aria-invalid={Boolean(errors.borough)}
+                />
+            </Field>
+            <Field
                 label="Adresse"
                 htmlFor="address"
                 error={errors.address}
@@ -458,6 +479,12 @@ export function CapacityFields({
         | 'beds'
         | 'bathrooms'
         | 'surface_area'
+        | 'total_rooms'
+        | 'condo_type'
+        | 'construction_year'
+        | 'fireplace_type'
+        | 'accessibility'
+        | 'additional_features'
         | 'toilets'
         | 'floor_number'
         | 'total_floors'
@@ -484,420 +511,329 @@ export function CapacityFields({
         Boolean(property.has_balcony),
     );
 
-    if (isLongTerm) {
-        const derivedGuests = Math.max(1, (bedrooms || 1) * 2);
-        const derivedBeds = Math.max(0, bedrooms || 0);
-
-        return (
-            <div className="space-y-6">
-                <div className="rounded-2xl border border-secondary-200 bg-secondary-50/70 p-4 dark:border-secondary-900/60 dark:bg-secondary-950/30">
-                    <div className="flex items-center gap-2">
-                        <span className="flex size-6 items-center justify-center rounded-full bg-secondary-600 text-xs font-bold text-white shadow-xs">
-                            ✓
-                        </span>
-                        <h3 className="text-sm font-semibold text-secondary-950 dark:text-secondary-100">
-                            Configuration du logement (Bail d’habitation)
-                        </h3>
-                    </div>
-                    <p className="mt-1.5 text-xs text-secondary-800 dark:text-secondary-300">
-                        Pour une location classique, définissez le type d’ameublement et l’agencement réel du bien en nombre de chambres et salles de bain.
-                    </p>
-                </div>
-
-                {/* Choix de l'ameublement */}
-                <div className="space-y-3">
-                    <label className="block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                        Type d’ameublement du logement
-                    </label>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                        Indiquez si le bien est proposé meublé, semi-meublé ou vide (bail d’habitation loi 89).
-                    </p>
-                    <div className="grid gap-3 sm:grid-cols-3">
-                        {FURNISHING_TYPES.map((type) => {
-                            const isSelected = furnishingType === type;
-                            const icons: Record<FurnishingType, string> = {
-                                furnished: '🛋️',
-                                semi_furnished: '🪑',
-                                unfurnished: '📦',
-                            };
-                            return (
-                                <label
-                                    key={type}
-                                    className={cn(
-                                        'relative flex cursor-pointer flex-col justify-between gap-2 rounded-2xl border p-4 transition-all duration-200 select-none',
-                                        isSelected
-                                            ? 'border-secondary-600 bg-secondary-50/70 shadow-sm ring-2 ring-secondary-500/20 dark:border-secondary-500 dark:bg-secondary-950/40'
-                                            : 'border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700 dark:hover:bg-zinc-850/50',
-                                    )}
-                                >
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-2xl" role="img" aria-hidden="true">
-                                            {icons[type]}
-                                        </span>
-                                        <input
-                                            type="radio"
-                                            name="furnishing_type"
-                                            value={type}
-                                            checked={isSelected}
-                                            onChange={() => setFurnishingType(type)}
-                                            className="size-4 text-secondary-600 focus:ring-secondary-500"
-                                        />
-                                    </div>
-                                    <div className="mt-1">
-                                        <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                                            {FURNISHING_TYPE_LABELS[type]}
-                                        </p>
-                                        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                                            {FURNISHING_TYPE_DESCRIPTIONS[type]}
-                                        </p>
-                                    </div>
-                                </label>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                <div className="grid gap-6 sm:grid-cols-2">
-                    <Field
-                        label="Nombre de chambres"
-                        htmlFor="bedrooms"
-                        error={errors.bedrooms}
-                        hint="Ex. 0 pour un studio, 1, 2, 3 ou plus pour un appartement ou une maison."
-                    >
-                        <Input
-                            id="bedrooms"
-                            name="bedrooms"
-                            type="number"
-                            required
-                            min={0}
-                            max={30}
-                            value={bedrooms}
-                            onChange={(e) =>
-                                setBedrooms(Number(e.target.value) || 0)
-                            }
-                            aria-invalid={Boolean(errors.bedrooms)}
-                        />
-                    </Field>
-
-                    <Field
-                        label="Nombre de salles de douche / bain"
-                        htmlFor="bathrooms"
-                        error={errors.bathrooms}
-                        hint="Salles de bain ou salles d’eau avec douche ou baignoire."
-                    >
-                        <Input
-                            id="bathrooms"
-                            name="bathrooms"
-                            type="number"
-                            required
-                            min={1}
-                            max={20}
-                            value={bathrooms}
-                            onChange={(e) =>
-                                setBathrooms(
-                                    Math.max(1, Number(e.target.value) || 1),
-                                )
-                            }
-                            aria-invalid={Boolean(errors.bathrooms)}
-                        />
-                    </Field>
-
-                    <Field
-                        label="Nombre de toilettes (WC)"
-                        htmlFor="toilets"
-                        error={errors.toilets}
-                        hint="Nombre total de toilettes (séparés ou dans la salle d’eau)."
-                    >
-                        <Input
-                            id="toilets"
-                            name="toilets"
-                            type="number"
-                            min={0}
-                            max={20}
-                            defaultValue={property.toilets ?? ''}
-                            placeholder="Ex. 1"
-                            aria-invalid={Boolean(errors.toilets)}
-                        />
-                    </Field>
-
-                    <Field
-                        label="Superficie du logement (m²)"
-                        htmlFor="surface_area"
-                        error={errors.surface_area}
-                        hint="Surface habitable en mètres carrés (Loi Boutin)."
-                    >
-                        <Input
-                            id="surface_area"
-                            name="surface_area"
-                            type="number"
-                            min={5}
-                            max={5000}
-                            defaultValue={property.surface_area ?? ''}
-                            placeholder="Ex. 65"
-                            aria-invalid={Boolean(errors.surface_area)}
-                        />
-                    </Field>
-                </div>
-
-                {/* Étage, Ascenseur & Balcon (Location classique uniquement) */}
-                <div className="space-y-4 rounded-2xl border border-zinc-200 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
-                    <div>
-                        <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                            Immeuble & extérieurs
-                        </h4>
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                            Précisez l’étage du logement, la présence d’un ascenseur et d’un balcon.
-                        </p>
-                    </div>
-
-                    <div className="grid gap-4 sm:grid-cols-2">
-                        <Field
-                            label="Étage du logement"
-                            htmlFor="floor_number"
-                            error={errors.floor_number}
-                            hint="0 pour Rez-de-chaussée (RDC), 1 pour 1er étage, etc."
-                        >
-                            <Input
-                                id="floor_number"
-                                name="floor_number"
-                                type="number"
-                                min={0}
-                                max={100}
-                                defaultValue={property.floor_number ?? ''}
-                                placeholder="Ex. 2 (ou 0 pour RDC)"
-                                aria-invalid={Boolean(errors.floor_number)}
-                            />
-                        </Field>
-
-                        <Field
-                            label="Nombre total d’étages de l’immeuble"
-                            htmlFor="total_floors"
-                            error={errors.total_floors}
-                            hint="Facultatif (ex. 5 pour un immeuble de 5 étages)."
-                        >
-                            <Input
-                                id="total_floors"
-                                name="total_floors"
-                                type="number"
-                                min={0}
-                                max={100}
-                                defaultValue={property.total_floors ?? ''}
-                                placeholder="Ex. 5"
-                                aria-invalid={Boolean(errors.total_floors)}
-                            />
-                        </Field>
-                    </div>
-
-                    <div className="grid gap-3 sm:grid-cols-2">
-                        <label
-                            className={cn(
-                                'flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 transition select-none',
-                                hasElevator
-                                    ? 'border-secondary-500 bg-secondary-50/70 dark:border-secondary-500 dark:bg-secondary-950/40'
-                                    : 'border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900',
-                            )}
-                        >
-                            <div>
-                                <span className="block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                                    Ascenseur
-                                </span>
-                                <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                                    {hasElevator ? 'Oui, immeuble équipé d’un ascenseur' : 'Non, pas d’ascenseur'}
-                                </span>
-                            </div>
-                            <input
-                                type="checkbox"
-                                checked={hasElevator}
-                                onChange={(e) => setHasElevator(e.target.checked)}
-                                className="size-4 accent-secondary-600"
-                            />
-                            <input
-                                type="hidden"
-                                name="has_elevator"
-                                value={hasElevator ? 'true' : 'false'}
-                            />
-                        </label>
-
-                        <label
-                            className={cn(
-                                'flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 transition select-none',
-                                hasBalcony
-                                    ? 'border-secondary-500 bg-secondary-50/70 dark:border-secondary-500 dark:bg-secondary-950/40'
-                                    : 'border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900',
-                            )}
-                        >
-                            <div>
-                                <span className="block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                                    Balcon
-                                </span>
-                                <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                                    {hasBalcony ? 'Oui, logement avec balcon' : 'Non, sans balcon'}
-                                </span>
-                            </div>
-                            <input
-                                type="checkbox"
-                                checked={hasBalcony}
-                                onChange={(e) => setHasBalcony(e.target.checked)}
-                                className="size-4 accent-secondary-600"
-                            />
-                            <input
-                                type="hidden"
-                                name="has_balcony"
-                                value={hasBalcony ? 'true' : 'false'}
-                            />
-                        </label>
-                    </div>
-                </div>
-
-                {/* Diagnostic de Performance Énergétique (DPE) */}
-                <div className="space-y-4 rounded-2xl border border-zinc-200 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
-                    <div>
-                        <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                            Diagnostic de performance énergétique (DPE)
-                        </h4>
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                            Renseignez les classes DPE et GES pour afficher l’étiquette énergétique officielle sur la fiche du bien.
-                        </p>
-                    </div>
-
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        <Field
-                            label="Classe énergie (DPE)"
-                            htmlFor="dpe_rating"
-                            error={errors.dpe_rating}
-                        >
-                            <Select
-                                id="dpe_rating"
-                                name="dpe_rating"
-                                defaultValue={property.dpe_rating ?? ''}
-                            >
-                                <option value="">Non renseigné</option>
-                                {['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((letter) => (
-                                    <option key={letter} value={letter}>
-                                        Classe {letter}
-                                    </option>
-                                ))}
-                            </Select>
-                        </Field>
-
-                        <Field
-                            label="Consommation CEP (kWhEP/m².an)"
-                            htmlFor="dpe_energy_value"
-                            error={errors.dpe_energy_value}
-                        >
-                            <Input
-                                id="dpe_energy_value"
-                                name="dpe_energy_value"
-                                type="number"
-                                min={0}
-                                max={2000}
-                                defaultValue={property.dpe_energy_value ?? ''}
-                                placeholder="Ex. 161"
-                                aria-invalid={Boolean(errors.dpe_energy_value)}
-                            />
-                        </Field>
-
-                        <Field
-                            label="Dépenses annuelles estimées (€/an)"
-                            htmlFor="dpe_annual_cost"
-                            error={errors.dpe_annual_cost}
-                        >
-                            <Input
-                                id="dpe_annual_cost"
-                                name="dpe_annual_cost"
-                                type="number"
-                                min={0}
-                                max={50000}
-                                defaultValue={property.dpe_annual_cost ?? ''}
-                                placeholder="Ex. 1080"
-                                aria-invalid={Boolean(errors.dpe_annual_cost)}
-                            />
-                        </Field>
-
-                        <Field
-                            label="Classe GES"
-                            htmlFor="ges_rating"
-                            error={errors.ges_rating}
-                        >
-                            <Select
-                                id="ges_rating"
-                                name="ges_rating"
-                                defaultValue={property.ges_rating ?? ''}
-                            >
-                                <option value="">Non renseigné</option>
-                                {['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((letter) => (
-                                    <option key={letter} value={letter}>
-                                        Classe {letter}
-                                    </option>
-                                ))}
-                            </Select>
-                        </Field>
-
-                        <Field
-                            label="Émissions EGES (kg eqCO2/m².an)"
-                            htmlFor="ges_value"
-                            error={errors.ges_value}
-                        >
-                            <Input
-                                id="ges_value"
-                                name="ges_value"
-                                type="number"
-                                min={0}
-                                max={500}
-                                defaultValue={property.ges_value ?? ''}
-                                placeholder="Ex. 20"
-                                aria-invalid={Boolean(errors.ges_value)}
-                            />
-                        </Field>
-                    </div>
-                </div>
-
-                {/* Champs techniques automatiques pour respecter les contraintes de base sans encombrer l'utilisateur */}
-                <input type="hidden" name="max_guests" value={derivedGuests} />
-                <input type="hidden" name="beds" value={derivedBeds} />
-            </div>
-        );
-    }
-
-    const fields = [
-        {
-            name: 'max_guests',
-            label: 'Occupants maximum',
-            min: 1,
-            max: 30,
-        },
-        { name: 'bedrooms', label: 'Chambres', min: 0, max: 30 },
-        {
-            name: 'beds',
-            label: 'Lits',
-            min: 1,
-            max: 50,
-        },
-        { name: 'bathrooms', label: 'Salles de bain', min: 0, max: 20 },
-    ] as const;
+    const derivedGuests = Math.max(1, (bedrooms || 1) * 2);
+    const derivedBeds = Math.max(0, bedrooms || 0);
 
     return (
-        <div className="grid gap-6 sm:grid-cols-2">
-            <input type="hidden" name="furnishing_type" value="furnished" />
-            {fields.map((field) => (
+        <div className="space-y-6">
+            {/* Meublé ? Oui / Non */}
+            <div className="space-y-2.5">
+                <span className="block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    Meublé ?
+                </span>
+                <div className="flex flex-wrap gap-3">
+                    {[
+                        { value: 'furnished' as const, label: 'Oui' },
+                        { value: 'unfurnished' as const, label: 'Non' },
+                    ].map((opt) => {
+                        const isSelected =
+                            opt.value === 'furnished'
+                                ? furnishingType === 'furnished'
+                                : furnishingType !== 'furnished';
+                        return (
+                            <label
+                                key={opt.value}
+                                className={cn(
+                                    'flex cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-2.5 text-sm font-semibold transition select-none',
+                                    isSelected
+                                        ? 'border-secondary-600 bg-secondary-50/70 text-secondary-900 dark:border-secondary-500 dark:bg-secondary-950/40 dark:text-secondary-100'
+                                        : 'border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300',
+                                )}
+                            >
+                                <input
+                                    type="radio"
+                                    name="furnishing_type"
+                                    value={opt.value}
+                                    checked={isSelected}
+                                    onChange={() => setFurnishingType(opt.value)}
+                                    className="size-4 accent-secondary-600"
+                                />
+                                <span>{opt.label}</span>
+                            </label>
+                        );
+                    })}
+                </div>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2">
                 <Field
-                    key={field.name}
-                    label={field.label}
-                    htmlFor={field.name}
-                    error={errors[field.name]}
+                    label="Nombre de pièces"
+                    htmlFor="total_rooms"
+                    error={errors.total_rooms}
+                    hint="Nombre total de pièces (ex. 9 pièces)."
                 >
                     <Input
-                        id={field.name}
-                        name={field.name}
+                        id="total_rooms"
+                        name="total_rooms"
                         type="number"
-                        required
-                        min={field.min}
-                        max={field.max}
-                        defaultValue={property[field.name]}
-                        aria-invalid={Boolean(errors[field.name])}
+                        min={1}
+                        max={100}
+                        defaultValue={property.total_rooms ?? ''}
+                        placeholder="Ex. 9"
+                        aria-invalid={Boolean(errors.total_rooms)}
                     />
                 </Field>
-            ))}
+
+                <Field
+                    label="Superficie nette (pc)"
+                    htmlFor="surface_area"
+                    error={errors.surface_area}
+                    hint="Superficie en pieds carrés (pc)."
+                >
+                    <Input
+                        id="surface_area"
+                        name="surface_area"
+                        type="number"
+                        min={5}
+                        max={100000}
+                        defaultValue={property.surface_area ?? ''}
+                        placeholder="Ex. 1784"
+                        aria-invalid={Boolean(errors.surface_area)}
+                    />
+                </Field>
+
+                <Field
+                    label="Nombre de chambres"
+                    htmlFor="bedrooms"
+                    error={errors.bedrooms}
+                    hint="Ex. 0 pour un studio, 1, 2, 3 ou plus."
+                >
+                    <Input
+                        id="bedrooms"
+                        name="bedrooms"
+                        type="number"
+                        required
+                        min={0}
+                        max={30}
+                        value={bedrooms}
+                        onChange={(e) =>
+                            setBedrooms(Number(e.target.value) || 0)
+                        }
+                        aria-invalid={Boolean(errors.bedrooms)}
+                    />
+                </Field>
+
+                <Field
+                    label="Nombre de salles de bain"
+                    htmlFor="bathrooms"
+                    error={errors.bathrooms}
+                    hint="La salle de bain comprend déjà le WC."
+                >
+                    <Input
+                        id="bathrooms"
+                        name="bathrooms"
+                        type="number"
+                        required
+                        min={1}
+                        max={20}
+                        value={bathrooms}
+                        onChange={(e) =>
+                            setBathrooms(
+                                Math.max(1, Number(e.target.value) || 1),
+                            )
+                        }
+                        aria-invalid={Boolean(errors.bathrooms)}
+                    />
+                </Field>
+            </div>
+
+            {/* Caractéristiques détaillées */}
+            <div className="space-y-4 rounded-2xl border border-zinc-200 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+                <div>
+                    <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                        Caractéristiques du bien (facultatif)
+                    </h4>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                        Complétez les caractéristiques affichées sur la fiche du bien.
+                    </p>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <Field
+                        label="Type de copropriété"
+                        htmlFor="condo_type"
+                        error={errors.condo_type}
+                        hint="Ex. Divise, Indivise (facultatif)."
+                    >
+                        <Input
+                            id="condo_type"
+                            name="condo_type"
+                            defaultValue={property.condo_type ?? ''}
+                            placeholder="Ex. Divise"
+                        />
+                    </Field>
+
+                    <Field
+                        label="Année de construction"
+                        htmlFor="construction_year"
+                        error={errors.construction_year}
+                        hint="Ex. 2004 (facultatif)."
+                    >
+                        <Input
+                            id="construction_year"
+                            name="construction_year"
+                            type="number"
+                            min={1800}
+                            max={2100}
+                            defaultValue={property.construction_year ?? ''}
+                            placeholder="Ex. 2004"
+                        />
+                    </Field>
+
+                    <Field
+                        label="Foyer / Poêle"
+                        htmlFor="fireplace_type"
+                        error={errors.fireplace_type}
+                        hint="Ex. Foyer au gaz, Foyer au bois (facultatif)."
+                    >
+                        <Input
+                            id="fireplace_type"
+                            name="fireplace_type"
+                            defaultValue={property.fireplace_type ?? ''}
+                            placeholder="Ex. Foyer au gaz"
+                        />
+                    </Field>
+
+                    <Field
+                        label="Accessibilité"
+                        htmlFor="accessibility"
+                        error={errors.accessibility}
+                        hint="Ex. Entrée adaptée, Rampe d’accès (facultatif)."
+                    >
+                        <Input
+                            id="accessibility"
+                            name="accessibility"
+                            defaultValue={property.accessibility ?? ''}
+                            placeholder="Ex. Entrée adaptée"
+                        />
+                    </Field>
+
+                    <Field
+                        label="Caractéristiques additionnelles"
+                        htmlFor="additional_features"
+                        error={errors.additional_features}
+                        hint="Ex. Animaux acceptés sous conditions, Ascenseur, Balcon privé."
+                        className="sm:col-span-2"
+                    >
+                        <Input
+                            id="additional_features"
+                            name="additional_features"
+                            defaultValue={property.additional_features ?? ''}
+                            placeholder="Ex. Animaux acceptés sous conditions, Ascenseur, Balcon privé"
+                        />
+                    </Field>
+                </div>
+            </div>
+
+            {/* Immeuble & extérieurs (Ascenseur et Balcon facultatifs) */}
+            <div className="space-y-4 rounded-2xl border border-zinc-200 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+                <div>
+                    <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                        Immeuble & extérieurs (facultatif)
+                    </h4>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <Field
+                        label="Étage du logement"
+                        htmlFor="floor_number"
+                        error={errors.floor_number}
+                        hint="Facultatif (0 pour RDC)."
+                    >
+                        <Input
+                            id="floor_number"
+                            name="floor_number"
+                            type="number"
+                            min={0}
+                            max={100}
+                            defaultValue={property.floor_number ?? ''}
+                            placeholder="Ex. 2"
+                            aria-invalid={Boolean(errors.floor_number)}
+                        />
+                    </Field>
+
+                    <Field
+                        label="Nombre total d’étages"
+                        htmlFor="total_floors"
+                        error={errors.total_floors}
+                        hint="Facultatif."
+                    >
+                        <Input
+                            id="total_floors"
+                            name="total_floors"
+                            type="number"
+                            min={0}
+                            max={100}
+                            defaultValue={property.total_floors ?? ''}
+                            placeholder="Ex. 5"
+                            aria-invalid={Boolean(errors.total_floors)}
+                        />
+                    </Field>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                    <label
+                        className={cn(
+                            'flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 transition select-none',
+                            hasElevator
+                                ? 'border-secondary-500 bg-secondary-50/70 dark:border-secondary-500 dark:bg-secondary-950/40'
+                                : 'border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900',
+                        )}
+                    >
+                        <div>
+                            <span className="block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                                Ascenseur (facultatif)
+                            </span>
+                            <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                                {hasElevator ? 'Oui' : 'Non renseigné / Non'}
+                            </span>
+                        </div>
+                        <input
+                            type="checkbox"
+                            checked={hasElevator}
+                            onChange={(e) => setHasElevator(e.target.checked)}
+                            className="size-4 accent-secondary-600"
+                        />
+                        <input
+                            type="hidden"
+                            name="has_elevator"
+                            value={hasElevator ? 'true' : 'false'}
+                        />
+                    </label>
+
+                    <label
+                        className={cn(
+                            'flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 transition select-none',
+                            hasBalcony
+                                ? 'border-secondary-500 bg-secondary-50/70 dark:border-secondary-500 dark:bg-secondary-950/40'
+                                : 'border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900',
+                        )}
+                    >
+                        <div>
+                            <span className="block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                                Balcon (facultatif)
+                            </span>
+                            <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                                {hasBalcony ? 'Oui' : 'Non renseigné / Non'}
+                            </span>
+                        </div>
+                        <input
+                            type="checkbox"
+                            checked={hasBalcony}
+                            onChange={(e) => setHasBalcony(e.target.checked)}
+                            className="size-4 accent-secondary-600"
+                        />
+                        <input
+                            type="hidden"
+                            name="has_balcony"
+                            value={hasBalcony ? 'true' : 'false'}
+                        />
+                    </label>
+                </div>
+            </div>
+
+            <input type="hidden" name="max_guests" value={derivedGuests} />
+            <input type="hidden" name="beds" value={derivedBeds} />
         </div>
     );
 }
@@ -1088,186 +1024,9 @@ export function PricingFields({
                             />
                         </Field>
 
-                        <Field
-                            label="Mois de loyer d’avance à l’entrée"
-                            htmlFor="advance_rent_months"
-                            error={errors.advance_rent_months}
-                            hint="Par défaut 1 mois (+ caution). Modifiable ex. 2 mois de loyer."
-                        >
-                            <div className="space-y-2">
-                                <Input
-                                    id="advance_rent_months"
-                                    name="advance_rent_months"
-                                    type="number"
-                                    required
-                                    min={1}
-                                    max={12}
-                                    value={advanceMonths}
-                                    onChange={(e) =>
-                                        setAdvanceMonths(e.target.value)
-                                    }
-                                    aria-invalid={Boolean(
-                                        errors.advance_rent_months,
-                                    )}
-                                />
-                                <div className="flex flex-wrap gap-1.5">
-                                    <button
-                                        type="button"
-                                        onClick={() => setAdvanceMonths('1')}
-                                        className={cn(
-                                            'rounded-lg px-2 py-0.5 text-xs font-medium transition',
-                                            advanceMonths === '1'
-                                                ? 'bg-secondary-600 text-white'
-                                                : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300',
-                                        )}
-                                    >
-                                        1 mois
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setAdvanceMonths('2')}
-                                        className={cn(
-                                            'rounded-lg px-2 py-0.5 text-xs font-medium transition',
-                                            advanceMonths === '2'
-                                                ? 'bg-secondary-600 text-white'
-                                                : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300',
-                                        )}
-                                    >
-                                        2 mois
-                                    </button>
-                                </div>
-                            </div>
-                        </Field>
-
-                        <Field
-                            label="Durée minimale requise du bail (mois)"
-                            htmlFor="min_lease_months"
-                            error={errors.min_lease_months}
-                            hint="Durée du contrat avant possibilité de renouvellement."
-                        >
-                            <div className="space-y-2">
-                                <Input
-                                    id="min_lease_months"
-                                    name="min_lease_months"
-                                    type="number"
-                                    required
-                                    min={1}
-                                    max={120}
-                                    value={minLeaseMonths}
-                                    onChange={(e) =>
-                                        setMinLeaseMonths(e.target.value)
-                                    }
-                                    aria-invalid={Boolean(errors.min_lease_months)}
-                                />
-                                <div className="flex flex-wrap gap-1.5">
-                                    <button
-                                        type="button"
-                                        onClick={() => setMinLeaseMonths('12')}
-                                        className={cn(
-                                            'rounded-lg px-2 py-0.5 text-xs font-medium transition',
-                                            minLeaseMonths === '12'
-                                                ? 'bg-secondary-600 text-white'
-                                                : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300',
-                                        )}
-                                    >
-                                        1 an (12 mois)
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setMinLeaseMonths('24')}
-                                        className={cn(
-                                            'rounded-lg px-2 py-0.5 text-xs font-medium transition',
-                                            minLeaseMonths === '24'
-                                                ? 'bg-secondary-600 text-white'
-                                                : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300',
-                                        )}
-                                    >
-                                        2 ans
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setMinLeaseMonths('36')}
-                                        className={cn(
-                                            'rounded-lg px-2 py-0.5 text-xs font-medium transition',
-                                            minLeaseMonths === '36'
-                                                ? 'bg-secondary-600 text-white'
-                                                : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300',
-                                        )}
-                                    >
-                                        3 ans (non meublé)
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setMinLeaseMonths('9')}
-                                        className={cn(
-                                            'rounded-lg px-2 py-0.5 text-xs font-medium transition',
-                                            minLeaseMonths === '9'
-                                                ? 'bg-secondary-600 text-white'
-                                                : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300',
-                                        )}
-                                    >
-                                        9 mois (étudiant)
-                                    </button>
-                                </div>
-                            </div>
-                        </Field>
-
-                        <Field
-                            label="Caution / Dépôt de garantie (€)"
-                            htmlFor="security_deposit"
-                            error={errors.security_deposit}
-                            hint="La caution est toujours calculée hors charges."
-                        >
-                            <div className="space-y-2">
-                                <Input
-                                    id="security_deposit"
-                                    name="security_deposit"
-                                    type="number"
-                                    required
-                                    min={0}
-                                    step="0.01"
-                                    value={depositEuros}
-                                    onChange={(e) =>
-                                        setDepositEuros(e.target.value)
-                                    }
-                                    aria-invalid={Boolean(errors.security_deposit)}
-                                />
-                                {Number(rentEuros) > 0 && (
-                                    <div className="flex flex-wrap gap-1.5">
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                setDepositEuros(rentEuros)
-                                            }
-                                            className="rounded-lg bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
-                                        >
-                                            = 1 mois de loyer ({rentEuros} €)
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                setDepositEuros(
-                                                    String(
-                                                        Math.round(
-                                                            Number(rentEuros) *
-                                                            2 *
-                                                            100,
-                                                        ) / 100,
-                                                    ),
-                                                )
-                                            }
-                                            className="rounded-lg bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
-                                        >
-                                            = 2 mois de loyer (
-                                            {Math.round(
-                                                Number(rentEuros) * 2 * 100,
-                                            ) / 100}{' '}
-                                            €)
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
-                        </Field>
+                        <input type="hidden" name="advance_rent_months" value="1" />
+                        <input type="hidden" name="min_lease_months" value="12" />
+                        <input type="hidden" name="security_deposit" value="0" />
 
                         {!chargesIncluded && (
                             <Field

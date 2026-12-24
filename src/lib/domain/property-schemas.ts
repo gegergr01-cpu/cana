@@ -142,6 +142,7 @@ export const locationSchema = z
             .trim()
             .min(2, 'Saisissez l’adresse.')
             .max(255),
+        borough: z.string().trim().max(120).optional().nullable(),
         postal_code: z.string().trim().max(20).optional().nullable(),
         latitude: z.preprocess(
             parseOptionalCoordinate,
@@ -226,10 +227,28 @@ export const capacitySchema = z.object({
     surface_area: z
         .preprocess(
             parseOptionalInt,
-            z.number({ message: 'Superficie invalide.' }).int().min(5).max(5000).nullable(),
+            z.number({ message: 'Superficie invalide.' }).int().min(5).max(100000).nullable(),
         )
         .optional()
         .default(null),
+    total_rooms: z
+        .preprocess(
+            parseOptionalInt,
+            z.number({ message: 'Nombre de pièces invalide.' }).int().min(1).max(100).nullable(),
+        )
+        .optional()
+        .default(null),
+    condo_type: z.string().trim().max(80).optional().nullable().default(null),
+    construction_year: z
+        .preprocess(
+            parseOptionalInt,
+            z.number({ message: 'Année invalide.' }).int().min(1800).max(2100).nullable(),
+        )
+        .optional()
+        .default(null),
+    fireplace_type: z.string().trim().max(120).optional().nullable().default(null),
+    accessibility: z.string().trim().max(255).optional().nullable().default(null),
+    additional_features: z.string().trim().max(1000).optional().nullable().default(null),
     toilets: z
         .preprocess(
             parseOptionalInt,
@@ -566,6 +585,7 @@ export const fullPropertyDraftSchema = z
             .trim()
             .min(2, 'Saisissez l’adresse.')
             .max(255),
+        borough: z.string().trim().max(120).optional().nullable(),
         postal_code: z.string().trim().max(20).optional().nullable(),
         latitude: z.preprocess(
             parseOptionalCoordinate,
@@ -589,6 +609,12 @@ export const fullPropertyDraftSchema = z
         bathrooms: capacitySchema.shape.bathrooms,
         furnishing_type: capacitySchema.shape.furnishing_type,
         surface_area: capacitySchema.shape.surface_area,
+        total_rooms: capacitySchema.shape.total_rooms,
+        condo_type: capacitySchema.shape.condo_type,
+        construction_year: capacitySchema.shape.construction_year,
+        fireplace_type: capacitySchema.shape.fireplace_type,
+        accessibility: capacitySchema.shape.accessibility,
+        additional_features: capacitySchema.shape.additional_features,
         toilets: capacitySchema.shape.toilets,
         floor_number: capacitySchema.shape.floor_number,
         total_floors: capacitySchema.shape.total_floors,
@@ -656,6 +682,7 @@ export type PropertyWizardDraftValues = {
     city_id: string;
     city_name?: string;
     address: string;
+    borough: string;
     postal_code: string;
     latitude: string;
     longitude: string;
@@ -664,6 +691,12 @@ export type PropertyWizardDraftValues = {
     beds: number;
     bathrooms: number;
     surface_area: number | null;
+    total_rooms: number | null;
+    condo_type: string;
+    construction_year: number | null;
+    fireplace_type: string;
+    accessibility: string;
+    additional_features: string;
     toilets: number | null;
     floor_number: number | null;
     total_floors: number | null;
@@ -711,6 +744,7 @@ export const DEFAULT_WIZARD_VALUES: PropertyWizardDraftValues = {
     city_id: '',
     city_name: '',
     address: '',
+    borough: '',
     postal_code: '',
     latitude: '',
     longitude: '',
@@ -719,6 +753,12 @@ export const DEFAULT_WIZARD_VALUES: PropertyWizardDraftValues = {
     beds: 1,
     bathrooms: 1,
     surface_area: null,
+    total_rooms: null,
+    condo_type: '',
+    construction_year: null,
+    fireplace_type: '',
+    accessibility: '',
+    additional_features: '',
     toilets: 1,
     floor_number: null,
     total_floors: null,
@@ -739,7 +779,7 @@ export const DEFAULT_WIZARD_VALUES: PropertyWizardDraftValues = {
     min_nights: 1,
     max_nights: null,
     monthly_rent: 85000,
-    security_deposit: 85000,
+    security_deposit: 0,
     monthly_charges: 0,
     charges_included: true,
     advance_rent_months: 1,

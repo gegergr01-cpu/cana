@@ -539,6 +539,7 @@ export async function saveWizardPropertyAction(input: {
             cityId: parsed.data.city_id,
             cityName: parsed.data.city_name,
             postalCode: parsed.data.postal_code,
+            borough: parsed.data.borough?.trim() || null,
             latitude: parsed.data.latitude,
             longitude: parsed.data.longitude,
         }),
@@ -641,6 +642,7 @@ export async function saveWizardPropertyAction(input: {
                 description: parsed.data.description,
                 address: parsed.data.address,
                 postalCode: parsed.data.postal_code?.trim() || null,
+                borough: parsed.data.borough?.trim() || null,
                 latitude: parsed.data.latitude,
                 longitude: parsed.data.longitude,
                 furnishingType: parsed.data.furnishing_type ?? 'furnished',
@@ -651,6 +653,12 @@ export async function saveWizardPropertyAction(input: {
                 ...(parsed.data.rental_duration === 'long_term'
                     ? {
                         surfaceArea: parsed.data.surface_area ?? null,
+                        totalRooms: parsed.data.total_rooms ?? null,
+                        condoType: parsed.data.condo_type?.trim() || null,
+                        constructionYear: parsed.data.construction_year ?? null,
+                        fireplaceType: parsed.data.fireplace_type?.trim() || null,
+                        accessibility: parsed.data.accessibility?.trim() || null,
+                        additionalFeatures: parsed.data.additional_features?.trim() || null,
                         toilets: parsed.data.toilets ?? null,
                         floorNumber: parsed.data.floor_number ?? null,
                         totalFloors: parsed.data.total_floors ?? null,
@@ -993,6 +1001,7 @@ export async function updatePropertyStepAction(input: {
             cityId: parsed.data.city_id,
             cityName: parsed.data.city_name,
             postalCode: parsed.data.postal_code,
+            borough: parsed.data.borough?.trim() || null,
             latitude: parsed.data.latitude,
             longitude: parsed.data.longitude,
         });
@@ -1008,6 +1017,7 @@ export async function updatePropertyStepAction(input: {
                 cityId: cityRow.id,
                 address: parsed.data.address,
                 postalCode: parsed.data.postal_code?.trim() || null,
+                borough: parsed.data.borough?.trim() || null,
                 latitude: parsed.data.latitude,
                 longitude: parsed.data.longitude,
             },
@@ -1028,6 +1038,12 @@ export async function updatePropertyStepAction(input: {
                 ...(property.rentalDuration === 'long_term'
                     ? {
                         surfaceArea: parsed.data.surface_area ?? null,
+                        totalRooms: parsed.data.total_rooms ?? null,
+                        condoType: parsed.data.condo_type?.trim() || null,
+                        constructionYear: parsed.data.construction_year ?? null,
+                        fireplaceType: parsed.data.fireplace_type?.trim() || null,
+                        accessibility: parsed.data.accessibility?.trim() || null,
+                        additionalFeatures: parsed.data.additional_features?.trim() || null,
                         toilets: parsed.data.toilets ?? null,
                         floorNumber: parsed.data.floor_number ?? null,
                         totalFloors: parsed.data.total_floors ?? null,

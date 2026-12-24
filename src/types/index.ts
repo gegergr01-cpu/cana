@@ -57,6 +57,7 @@ export type PropertyCard = {
     furnishing_type?: FurnishingType | null;
     furnishing_label?: string | null;
     city: string;
+    borough?: string | null;
     country: string;
     cover_url: string | null;
     price_per_night: number;
@@ -104,6 +105,7 @@ export type PropertyDetail = {
     rating_average: number | null;
     reviews_count: number;
     city: string;
+    borough?: string | null;
     country: string;
     address?: string | null;
     postal_code?: string | null;
@@ -125,6 +127,12 @@ export type PropertyDetail = {
     advance_rent_months: number;
     min_lease_months: number;
     surface_area?: number | null;
+    total_rooms?: number | null;
+    condo_type?: string | null;
+    construction_year?: number | null;
+    fireplace_type?: string | null;
+    accessibility?: string | null;
+    additional_features?: string | null;
     toilets?: number | null;
     floor_number?: number | null;
     total_floors?: number | null;
@@ -275,6 +283,7 @@ export type HostProperty = {
     city_id: number | null;
     city_name?: string | null;
     address: string | null;
+    borough?: string | null;
     postal_code: string | null;
     latitude: number | null;
     longitude: number | null;
@@ -297,6 +306,12 @@ export type HostProperty = {
     advance_rent_months: number;
     min_lease_months: number;
     surface_area?: number | null;
+    total_rooms?: number | null;
+    condo_type?: string | null;
+    construction_year?: number | null;
+    fireplace_type?: string | null;
+    accessibility?: string | null;
+    additional_features?: string | null;
     toilets?: number | null;
     floor_number?: number | null;
     total_floors?: number | null;

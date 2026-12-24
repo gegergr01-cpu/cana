@@ -1345,7 +1345,7 @@ export function PropertyShowClient({
                                         <div className="min-w-0">
                                             <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Superficie</p>
                                             <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
-                                                {property.surface_area} m²
+                                                {property.surface_area} pc
                                             </p>
                                         </div>
                                     </div>
@@ -1489,15 +1489,85 @@ export function PropertyShowClient({
                         </p>
                     </section>
 
-                    {isLongTerm && (
-                        <PropertyDpeSection
-                            dpeRating={property.dpe_rating}
-                            dpeEnergyValue={property.dpe_energy_value}
-                            gesRating={property.ges_rating}
-                            gesValue={property.ges_value}
-                            dpeAnnualCost={property.dpe_annual_cost}
-                        />
-                    )}
+                    {/* Caractéristiques détaillées du bien */}
+                    <section className="flex flex-col gap-5 rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
+                        <h2 className="text-xl font-bold text-secondary-900 dark:text-zinc-100">
+                            Caractéristiques
+                        </h2>
+                        <div className="flex flex-wrap items-center gap-6 border-b border-zinc-100 pb-4 text-sm font-semibold text-secondary-900 dark:border-zinc-800 dark:text-zinc-100">
+                            {property.total_rooms ? (
+                                <span>{plural(property.total_rooms, 'pièce')}</span>
+                            ) : null}
+                            <span>
+                                {property.bedrooms > 0
+                                    ? plural(property.bedrooms, 'chambre')
+                                    : 'Studio'}
+                            </span>
+                            <span>{plural(property.bathrooms, 'salle de bain')}</span>
+                        </div>
+                        <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+                            {property.condo_type && (
+                                <div>
+                                    <dt className="font-bold text-secondary-900 dark:text-zinc-100">
+                                        Type de copropriété
+                                    </dt>
+                                    <dd className="mt-1 text-zinc-600 dark:text-zinc-400">
+                                        {property.condo_type}
+                                    </dd>
+                                </div>
+                            )}
+                            {property.surface_area && (
+                                <div>
+                                    <dt className="font-bold text-secondary-900 dark:text-zinc-100">
+                                        Superficie nette
+                                    </dt>
+                                    <dd className="mt-1 text-zinc-600 dark:text-zinc-400">
+                                        {property.surface_area.toLocaleString('fr-FR')} pc
+                                    </dd>
+                                </div>
+                            )}
+                            {property.construction_year && (
+                                <div>
+                                    <dt className="font-bold text-secondary-900 dark:text-zinc-100">
+                                        Année de construction
+                                    </dt>
+                                    <dd className="mt-1 text-zinc-600 dark:text-zinc-400">
+                                        {property.construction_year}
+                                    </dd>
+                                </div>
+                            )}
+                            {property.fireplace_type && (
+                                <div>
+                                    <dt className="font-bold text-secondary-900 dark:text-zinc-100">
+                                        Foyer / Poêle
+                                    </dt>
+                                    <dd className="mt-1 text-zinc-600 dark:text-zinc-400">
+                                        {property.fireplace_type}
+                                    </dd>
+                                </div>
+                            )}
+                            {property.accessibility && (
+                                <div>
+                                    <dt className="font-bold text-secondary-900 dark:text-zinc-100">
+                                        Accessibilité
+                                    </dt>
+                                    <dd className="mt-1 text-zinc-600 dark:text-zinc-400">
+                                        {property.accessibility}
+                                    </dd>
+                                </div>
+                            )}
+                            {property.additional_features && (
+                                <div>
+                                    <dt className="font-bold text-secondary-900 dark:text-zinc-100">
+                                        Caractéristiques additionnelles
+                                    </dt>
+                                    <dd className="mt-1 text-zinc-600 dark:text-zinc-400">
+                                        {property.additional_features}
+                                    </dd>
+                                </div>
+                            )}
+                        </dl>
+                    </section>
 
                     {/* Section Confort, détente & loisirs */}
                     {comfortItems.length > 0 && (
