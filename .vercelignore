@@ -1,0 +1,8 @@
+/.git
+/.github
+/.env
+/.env.*
+!/.env.example
+/OLD_VERSION
+/node_modules
+/.next

@@ -1,0 +1,515 @@
+generator client {
+    provider      = "prisma-client-js"
+    binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+    provider  = "postgresql"
+    url       = env("DATABASE_URL")
+    directUrl = env("DIRECT_URL")
+}
+
+model User {
+    id              Int        @id @default(autoincrement())
+    name            String
+    email           String     @unique
+    role                String     @default("client")
+    hostType            String?    @default("Hôte Standard") @map("host_type")
+    accountType         String     @default("individual") @map("account_type") @db.VarChar(20)
+    companyName         String?    @map("company_name") @db.VarChar(120)
+    companyRegistration String?    @map("company_registration") @db.VarChar(60)
+    profession          String?    @db.VarChar(120)
+    bio                 String?    @db.Text
+    spokenLanguages     String?    @default("Français") @map("spoken_languages") @db.VarChar(255)
+    responseTime        String?    @default("dans l'heure") @map("response_time") @db.VarChar(50)
+    responseRate        Int?       @default(100) @map("response_rate")
+    avatarUrl           String?    @map("avatar_url")
+    suspendedAt         DateTime?  @map("suspended_at")
+    emailVerifiedAt DateTime?  @map("email_verified_at")
+    password        String
+    rememberToken   String?    @map("remember_token") @db.VarChar(100)
+    createdAt       DateTime?  @default(now()) @map("created_at")
+    updatedAt       DateTime?  @updatedAt @map("updated_at")
+
+    properties        Property[]
+    bookings          Booking[]  @relation("GuestBookings")
+    cancelledBookings Booking[]  @relation("CancelledBookings")
+    messages          Message[]
+    reviews           Review[]
+    favorites         Favorite[]
+    guestInquiries    PropertyInquiry[] @relation("GuestInquiries")
+    hostInquiries     PropertyInquiry[] @relation("HostInquiries")
+    inquiryMessages   PropertyInquiryMessage[]
+    supportTickets    SupportTicket[]
+    supportMessages   SupportTicketMessage[]
+    propertyVisits    PropertyVisit[]
+    reports           PropertyReport[]
+
+    @@map("users")
+}
+
+model PasswordResetToken {
+    email     String    @id
+    token     String
+    createdAt DateTime? @map("created_at")
+
+    @@map("password_reset_tokens")
+}
+
+model Country {
+    id        Int       @id @default(autoincrement())
+    name      String
+    code      String    @unique @db.Char(2)
+    flagEmoji String?   @map("flag_emoji") @db.VarChar(16)
+    isActive  Boolean   @default(true) @map("is_active")
+    sortOrder Int       @default(0) @map("sort_order")
+    createdAt DateTime? @default(now()) @map("created_at")
+    updatedAt DateTime? @updatedAt @map("updated_at")
+
+    cities City[]
+
+    @@map("countries")
+}
+
+model City {
+    id        Int       @id @default(autoincrement())
+    countryId Int       @map("country_id")
+    name      String
+    slug      String
+    latitude  Decimal?  @db.Decimal(10, 7)
+    longitude Decimal?  @db.Decimal(10, 7)
+    isPopular Boolean   @default(false) @map("is_popular")
+    isActive  Boolean   @default(true) @map("is_active")
+    sortOrder Int       @default(0) @map("sort_order")
+    createdAt DateTime? @default(now()) @map("created_at")
+    updatedAt DateTime? @updatedAt @map("updated_at")
+
+    country    Country    @relation(fields: [countryId], references: [id], onDelete: Cascade)
+    properties Property[]
+
+    @@unique([countryId, slug])
+    @@map("cities")
+}
+
+model Amenity {
+    id        Int       @id @default(autoincrement())
+    slug      String    @unique
+    name      String
+    category  String    @db.VarChar(30)
+    icon      String?
+    sortOrder Int       @default(0) @map("sort_order")
+    createdAt DateTime? @default(now()) @map("created_at")
+    updatedAt DateTime? @updatedAt @map("updated_at")
+
+    properties AmenityProperty[]
+
+    @@map("amenities")
+}
+
+model PropertyType {
+    id        Int       @id @default(autoincrement())
+    slug      String    @unique
+    name      String    @unique
+    isActive  Boolean   @default(true) @map("is_active")
+    sortOrder Int       @default(0) @map("sort_order")
+    createdAt DateTime? @default(now()) @map("created_at")
+    updatedAt DateTime? @updatedAt @map("updated_at")
+
+    properties Property[]
+
+    @@map("property_types")
+}
+
+model Property {
+    id              Int       @id @default(autoincrement())
+    userId          Int       @map("user_id")
+    cityId          Int?      @map("city_id")
+    title           String
+    slug            String    @unique
+    description     String    @db.Text
+    propertyTypeId  Int       @map("property_type_id")
+    status            String    @default("draft") @db.VarChar(20)
+    rentalDuration    String    @default("long_term") @map("rental_duration") @db.VarChar(20)
+    furnishingType    String?   @default("furnished") @map("furnishing_type") @db.VarChar(20)
+    bookingMode       String    @default("request") @map("booking_mode") @db.VarChar(20)
+    address           String?
+    postalCode        String?   @map("postal_code") @db.VarChar(20)
+    latitude          Decimal?  @db.Decimal(10, 7)
+    longitude         Decimal?  @db.Decimal(10, 7)
+    maxGuests         Int       @default(2) @map("max_guests")
+    bedrooms          Int       @default(1)
+    beds              Int       @default(1)
+    bathrooms         Int       @default(1)
+    pricePerNight     Int       @default(0) @map("price_per_night")
+    cleaningFee       Int       @default(0) @map("cleaning_fee")
+    minNights         Int       @default(1) @map("min_nights")
+    maxNights         Int?      @map("max_nights")
+    monthlyRent       Int       @default(0) @map("monthly_rent")
+    salePrice         Int       @default(0) @map("sale_price")
+    securityDeposit   Int       @default(0) @map("security_deposit")
+    monthlyCharges    Int       @default(0) @map("monthly_charges")
+    chargesIncluded   Boolean   @default(true) @map("charges_included")
+    advanceRentMonths Int       @default(1) @map("advance_rent_months")
+    minLeaseMonths    Int       @default(12) @map("min_lease_months")
+    surfaceArea            Int?     @map("surface_area")
+    toilets                Int?     @map("toilets")
+    floorNumber            Int?     @map("floor_number")
+    totalFloors            Int?     @map("total_floors")
+    hasElevator            Boolean  @default(false) @map("has_elevator")
+    hasBalcony             Boolean  @default(false) @map("has_balcony")
+    chargesIncludedDetails String?  @map("charges_included_details") @db.Text
+    chargesExcludedDetails String?  @map("charges_excluded_details") @db.Text
+    dpeRating              String?  @map("dpe_rating") @db.VarChar(2)
+    dpeEnergyValue         Int?     @map("dpe_energy_value")
+    gesRating              String?  @map("ges_rating") @db.VarChar(2)
+    gesValue               Int?     @map("ges_value")
+    dpeAnnualCost          Int?     @map("dpe_annual_cost")
+    checkInTime       String    @default("15:00") @map("check_in_time") @db.VarChar(5)
+    checkOutTime      String    @default("11:00") @map("check_out_time") @db.VarChar(5)
+    cancellationDays  Int       @default(7) @map("cancellation_days")
+    visitFee          Int       @default(0) @map("visit_fee")
+    managedByAdmin    Boolean   @default(false) @map("managed_by_admin")
+    rejectionReason   String?   @map("rejection_reason") @db.Text
+    submittedAt       DateTime? @map("submitted_at")
+    publishedAt       DateTime? @map("published_at")
+    ratingAverage     Decimal?  @map("rating_average") @db.Decimal(3, 2)
+    reviewsCount      Int       @default(0) @map("reviews_count")
+    createdAt         DateTime? @default(now()) @map("created_at")
+    updatedAt         DateTime? @updatedAt @map("updated_at")
+
+    owner          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+    city           City?             @relation(fields: [cityId], references: [id], onDelete: Restrict)
+    propertyType   PropertyType      @relation(fields: [propertyTypeId], references: [id], onDelete: Restrict)
+    images         PropertyImage[]
+    amenities      AmenityProperty[]
+    blockedPeriods BlockedPeriod[]
+    bookings       Booking[]
+    reviews        Review[]
+    favorites      Favorite[]
+    inquiries      PropertyInquiry[]
+    visits         PropertyVisit[]
+    reports        PropertyReport[]
+
+    @@index([status, cityId])
+    @@index([status, rentalDuration])
+    @@index([userId, status])
+    @@map("properties")
+}
+
+model PropertyImage {
+    id                 Int       @id @default(autoincrement())
+    propertyId         Int       @map("property_id")
+    path               String?
+    thumbnailPath      String?   @map("thumbnail_path")
+    originalPath       String?   @map("original_path")
+    cloudinaryPublicId String?   @map("cloudinary_public_id")
+    processedAt        DateTime? @map("processed_at")
+    alt                String?
+    position           Int       @default(0)
+    createdAt          DateTime? @default(now()) @map("created_at")
+    updatedAt          DateTime? @updatedAt @map("updated_at")
+
+    property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+    @@index([propertyId, position])
+    @@map("property_images")
+}
+
+model AmenityProperty {
+    amenityId  Int @map("amenity_id")
+    propertyId Int @map("property_id")
+
+    amenity  Amenity  @relation(fields: [amenityId], references: [id], onDelete: Cascade)
+    property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+    @@id([propertyId, amenityId])
+    @@map("amenity_property")
+}
+
+model BlockedPeriod {
+    id         Int       @id @default(autoincrement())
+    propertyId Int       @map("property_id")
+    startsOn   DateTime  @map("starts_on") @db.Date
+    endsOn     DateTime  @map("ends_on") @db.Date
+    reason     String?
+    createdAt  DateTime? @default(now()) @map("created_at")
+    updatedAt  DateTime? @updatedAt @map("updated_at")
+
+    property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+    @@index([propertyId, startsOn, endsOn])
+    @@map("blocked_periods")
+}
+
+model Booking {
+    id                      Int       @id @default(autoincrement())
+    reference               String    @unique @db.VarChar(12)
+    propertyId              Int       @map("property_id")
+    userId                  Int       @map("user_id")
+    checkIn                 DateTime  @map("check_in") @db.Date
+    checkOut                DateTime  @map("check_out") @db.Date
+    guests                  Int
+    nights                  Int
+    pricePerNight           Int       @map("price_per_night")
+    cleaningFee             Int       @default(0) @map("cleaning_fee")
+    serviceFee              Int       @default(0) @map("service_fee")
+    totalPrice              Int       @map("total_price")
+    rentalDuration          String    @default("long_term") @map("rental_duration") @db.VarChar(20)
+    monthlyRent             Int       @default(0) @map("monthly_rent")
+    securityDeposit         Int       @default(0) @map("security_deposit")
+    monthlyCharges          Int       @default(0) @map("monthly_charges")
+    chargesIncluded         Boolean   @default(true) @map("charges_included")
+    advanceRentMonths       Int       @default(1) @map("advance_rent_months")
+    bookingMode             String    @map("booking_mode") @db.VarChar(20)
+    status                  String    @db.VarChar(20)
+    specialRequests         String?   @map("special_requests") @db.Text
+    cancellationReason      String?   @map("cancellation_reason") @db.Text
+    cancelledBy             Int?      @map("cancelled_by")
+    approvedAt              DateTime? @map("approved_at")
+    confirmedAt             DateTime? @map("confirmed_at")
+    cancelledAt             DateTime? @map("cancelled_at")
+    expiresAt               DateTime? @map("expires_at")
+    stripeCheckoutSessionId String?   @map("stripe_checkout_session_id")
+    stripePaymentIntentId   String?   @map("stripe_payment_intent_id")
+    paymentMethod           String?   @map("payment_method") @db.VarChar(30)
+    transferType            String?   @map("transfer_type") @db.VarChar(30)
+    transferReceiptUrl      String?   @map("transfer_receipt_url") @db.Text
+    transferDeclaredAt      DateTime? @map("transfer_declared_at")
+    transferBankReference   String?   @map("transfer_bank_reference") @db.VarChar(100)
+    paidAt                  DateTime? @map("paid_at")
+    refundedAmount          Int       @default(0) @map("refunded_amount")
+    stripeRefundId          String?   @map("stripe_refund_id")
+    refundedAt              DateTime? @map("refunded_at")
+    createdAt               DateTime? @default(now()) @map("created_at")
+    updatedAt               DateTime? @updatedAt @map("updated_at")
+
+    property  Property  @relation(fields: [propertyId], references: [id], onDelete: Restrict)
+    guest     User      @relation("GuestBookings", fields: [userId], references: [id], onDelete: Restrict)
+    canceller User?     @relation("CancelledBookings", fields: [cancelledBy], references: [id], onDelete: SetNull)
+    review    Review?
+    messages  Message[]
+
+    @@index([propertyId, status, checkIn, checkOut])
+    @@index([userId, status])
+    @@index([stripeCheckoutSessionId])
+    @@index([stripePaymentIntentId])
+    @@map("bookings")
+}
+
+model StripeEvent {
+    id          String   @id
+    type        String
+    processedAt DateTime @map("processed_at")
+
+    @@map("stripe_events")
+}
+
+model Message {
+    id        Int       @id @default(autoincrement())
+    bookingId Int       @map("booking_id")
+    userId    Int       @map("user_id")
+    body      String    @db.Text
+    readAt    DateTime? @map("read_at")
+    createdAt DateTime? @default(now()) @map("created_at")
+    updatedAt DateTime? @updatedAt @map("updated_at")
+
+    booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+    sender  User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([bookingId, id])
+    @@index([bookingId, readAt])
+    @@map("messages")
+}
+
+model Review {
+    id        Int       @id @default(autoincrement())
+    bookingId Int       @unique @map("booking_id")
+    propertyId Int      @map("property_id")
+    userId    Int       @map("user_id")
+    rating    Int
+    comment   String    @db.Text
+    hostReply String?   @map("host_reply") @db.Text
+    repliedAt DateTime? @map("replied_at")
+    createdAt DateTime? @default(now()) @map("created_at")
+    updatedAt DateTime? @updatedAt @map("updated_at")
+
+    booking  Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+    property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+    author   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([propertyId, createdAt])
+    @@map("reviews")
+}
+
+model Favorite {
+    userId     Int       @map("user_id")
+    propertyId Int       @map("property_id")
+    createdAt  DateTime? @default(now()) @map("created_at")
+
+    user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+    @@id([userId, propertyId])
+    @@map("favorites")
+}
+
+model Notification {
+    id             String    @id
+    type           String
+    notifiableType String    @map("notifiable_type")
+    notifiableId   Int       @map("notifiable_id")
+    data           String    @db.Text
+    readAt         DateTime? @map("read_at")
+    createdAt      DateTime? @default(now()) @map("created_at")
+    updatedAt      DateTime? @updatedAt @map("updated_at")
+
+    @@index([notifiableType, notifiableId])
+    @@map("notifications")
+}
+
+model PropertyInquiry {
+    id               Int                      @id @default(autoincrement())
+    reference        String                   @unique @db.VarChar(16)
+    propertyId       Int                      @map("property_id")
+    guestId          Int                      @map("guest_id")
+    hostId           Int                      @map("host_id")
+    isManagedByAdmin Boolean                  @default(false) @map("is_managed_by_admin")
+    supportRequested Boolean                  @default(false) @map("support_requested")
+    supportCategory  String?                  @map("support_category") @db.VarChar(60)
+    status           String                   @default("open") @db.VarChar(20)
+    closedAt         DateTime?                @map("closed_at")
+    recapSentAt      DateTime?                @map("recap_sent_at")
+    createdAt        DateTime?                @default(now()) @map("created_at")
+    updatedAt        DateTime?                @updatedAt @map("updated_at")
+
+    property Property                 @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+    guest    User                     @relation("GuestInquiries", fields: [guestId], references: [id], onDelete: Cascade)
+    host     User                     @relation("HostInquiries", fields: [hostId], references: [id], onDelete: Cascade)
+    messages PropertyInquiryMessage[]
+
+    @@index([propertyId, status])
+    @@index([guestId, status])
+    @@index([hostId, status])
+    @@map("property_inquiries")
+}
+
+model PropertyInquiryMessage {
+    id         Int             @id @default(autoincrement())
+    inquiryId  Int             @map("inquiry_id")
+    senderId   Int             @map("sender_id")
+    senderRole String          @default("guest") @map("sender_role") @db.VarChar(20)
+    body       String          @db.Text
+    readAt     DateTime?       @map("read_at")
+    createdAt  DateTime?       @default(now()) @map("created_at")
+
+    inquiry PropertyInquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+    sender  User            @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+    @@index([inquiryId, id])
+    @@map("property_inquiry_messages")
+}
+
+model PropertyVisit {
+    id             Int       @id @default(autoincrement())
+    reference      String    @unique @db.VarChar(16)
+    propertyId     Int       @map("property_id")
+    userId         Int?      @map("user_id")
+    name           String
+    email          String
+    phone          String?
+    visitDate      DateTime  @map("visit_date") @db.Date
+    timeSlot       String    @map("time_slot") @db.VarChar(10)
+    candidateNotes String?   @map("candidate_notes") @db.Text
+    visitFee       Int       @default(0) @map("visit_fee")
+    paymentMethod  String?   @map("payment_method") @db.VarChar(20)
+    paymentStatus  String    @default("pending") @map("payment_status") @db.VarChar(20)
+    status         String    @default("confirmed") @db.VarChar(20)
+    confirmedAt    DateTime? @map("confirmed_at")
+    cancelledAt    DateTime? @map("cancelled_at")
+    createdAt      DateTime? @default(now()) @map("created_at")
+    updatedAt      DateTime? @updatedAt @map("updated_at")
+
+    property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+    user     User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+    @@index([propertyId, visitDate])
+    @@index([email])
+    @@map("property_visits")
+}
+
+model PlatformSetting {
+    key         String    @id @db.VarChar(60)
+    value       String    @db.Text
+    description String?
+    updatedAt   DateTime? @updatedAt @map("updated_at")
+
+    @@map("platform_settings")
+}
+
+model PropertyReport {
+    id            Int       @id @default(autoincrement())
+    propertyId    Int       @map("property_id")
+    userId        Int?      @map("user_id")
+    reporterName  String?   @map("reporter_name") @db.VarChar(120)
+    reporterEmail String?   @map("reporter_email") @db.VarChar(150)
+    reason        String    @db.VarChar(40)
+    details       String?   @db.Text
+    status        String    @default("pending") @db.VarChar(20)
+    adminNotes    String?   @map("admin_notes") @db.Text
+    resolvedAt    DateTime? @map("resolved_at")
+    createdAt     DateTime? @default(now()) @map("created_at")
+    updatedAt     DateTime? @updatedAt @map("updated_at")
+
+    property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+    user     User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+    @@index([propertyId, status])
+    @@index([status, createdAt])
+    @@map("property_reports")
+}
+
+model SupportTicket {
+    id         Int                    @id @default(autoincrement())
+    reference  String                 @unique @db.VarChar(16)
+    userId     Int?                   @map("user_id")
+    name       String                 @db.VarChar(120)
+    email      String                 @db.VarChar(150)
+    phone      String?                @db.VarChar(50)
+    category   String                 @db.VarChar(60) // "Demandes d'information" | "Paiements" | "Réservations" | "Prise de rendez-vous"
+    subject    String?                @db.VarChar(255)
+    status     String                 @default("open") @db.VarChar(20) // "open" | "in_progress" | "resolved" | "closed"
+    priority   String                 @default("normal") @db.VarChar(20)
+    resolvedAt DateTime?              @map("resolved_at")
+    createdAt  DateTime?              @default(now()) @map("created_at")
+    updatedAt  DateTime?              @updatedAt @map("updated_at")
+
+    user       User?                  @relation(fields: [userId], references: [id], onDelete: SetNull)
+    messages   SupportTicketMessage[]
+
+    @@index([status, category])
+    @@index([email])
+    @@index([userId])
+    @@map("support_tickets")
+}
+
+model SupportTicketMessage {
+    id         Int           @id @default(autoincrement())
+    ticketId   Int           @map("ticket_id")
+    senderId   Int?          @map("sender_id")
+    senderRole String        @default("user") @map("sender_role") @db.VarChar(20) // "user" | "admin" | "system"
+    senderName String        @map("sender_name") @db.VarChar(120)
+    body       String        @db.Text
+    readAt     DateTime?     @map("read_at")
+    createdAt  DateTime?     @default(now()) @map("created_at")
+
+    ticket     SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+    sender     User?         @relation(fields: [senderId], references: [id], onDelete: SetNull)
+
+    @@index([ticketId, id])
+    @@map("support_ticket_messages")
+}
+
+
+
+
+
