@@ -84,23 +84,23 @@ function uploadFileToCloudinary(
 }
 
 export function PhotoManager({
-    slug,
-    images,
+    property,
     minPhotos,
     maxPhotos,
     onImagesChange,
 }: {
-    slug: string;
-    images: HostProperty['images'];
+    property: HostProperty;
     minPhotos: number;
     maxPhotos: number;
+    cloudinaryDirectUpload?: boolean;
     onImagesChange?: (images: HostProperty['images']) => void;
 }) {
+    const slug = property.slug;
     const inputId = useId();
     const inputRef = useRef<HTMLInputElement>(null);
     const { pushToast } = useActionFeedback();
 
-    const [items, setItems] = useState<HostProperty['images']>(images);
+    const [items, setItems] = useState<HostProperty['images']>(property.images);
     const [uploadingCount, setUploadingCount] = useState(0);
     const [error, setError] = useState<string | null>(null);
     const [draggedId, setDraggedId] = useState<number | null>(null);
@@ -168,14 +168,15 @@ export function PhotoManager({
                     file,
                 );
 
-                const confirmed = await confirmPropertyPhotoAction(slug, {
-                    publicId: uploaded.public_id,
+                const confirmed = await confirmPropertyPhotoAction({
+                    slug,
+                    cloudinary_public_id: uploaded.public_id,
                     version: uploaded.version,
                     signature: uploaded.signature,
                 });
 
                 if (!confirmed.ok) {
-                    throw new Error(confirmed.error);
+                    throw new Error(confirmed.error ?? 'Échec de la confirmation de la photo.');
                 }
 
                 if (confirmed.data?.images) {
@@ -219,9 +220,9 @@ export function PhotoManager({
 
     async function handleDelete(photoId: number) {
         setError(null);
-        const res = await deletePropertyPhotoAction(slug, photoId);
+        const res = await deletePropertyPhotoAction({ slug, imageId: photoId });
         if (!res.ok) {
-            setError(res.error);
+            setError(res.error ?? 'Impossible de supprimer la photo.');
             return;
         }
         if (res.data?.images) {
@@ -257,12 +258,12 @@ export function PhotoManager({
         setDraggedId(null);
         setDragOverId(null);
 
-        const res = await reorderPropertyPhotosAction(
+        const res = await reorderPropertyPhotosAction({
             slug,
-            reordered.map((i) => i.id),
-        );
+            order: reordered.map((i) => i.id),
+        });
         if (!res.ok) {
-            setError(res.error);
+            setError(res.error ?? 'Impossible de réorganiser les photos.');
             syncItems(items);
             return;
         }
@@ -370,10 +371,10 @@ export function PhotoManager({
                                     isDragOver && 'scale-[1.02] border-primary-500 ring-2 ring-primary-500',
                                 )}
                             >
-                                {img.thumbnail_url || img.url ? (
+                                {img.url ? (
                                     // eslint-disable-next-line @next/next/no-img-element
                                     <img
-                                        src={img.thumbnail_url ?? img.url ?? ''}
+                                        src={img.url}
                                         alt=""
                                         className="size-full object-cover"
                                     />

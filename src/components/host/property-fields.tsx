@@ -310,7 +310,7 @@ export function LocationFields({
     errors: Errors;
     property: Pick<
         PropertyEditableFields,
-        'city_id' | 'address' | 'postal_code' | 'latitude' | 'longitude'
+        'city_id' | 'address' | 'borough' | 'postal_code' | 'latitude' | 'longitude'
     > & { city_name?: string | null };
     countries?: HostFormOptions['countries'];
     onCityAdded?: (data: {

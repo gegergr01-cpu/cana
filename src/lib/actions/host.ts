@@ -539,7 +539,6 @@ export async function saveWizardPropertyAction(input: {
             cityId: parsed.data.city_id,
             cityName: parsed.data.city_name,
             postalCode: parsed.data.postal_code,
-            borough: parsed.data.borough?.trim() || null,
             latitude: parsed.data.latitude,
             longitude: parsed.data.longitude,
         }),
@@ -1001,7 +1000,6 @@ export async function updatePropertyStepAction(input: {
             cityId: parsed.data.city_id,
             cityName: parsed.data.city_name,
             postalCode: parsed.data.postal_code,
-            borough: parsed.data.borough?.trim() || null,
             latitude: parsed.data.latitude,
             longitude: parsed.data.longitude,
         });
